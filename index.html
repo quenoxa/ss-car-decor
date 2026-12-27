@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arokiya Gym — Strength, Conditioning &amp; Transformation</title>
+  <meta name="description" content="Arokiya Gym is a premier dark-editorial strength and conditioning facility built for serious transformations, expert coaching, and relentless community energy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23EB2027'/%3E%3Cpath d='M14 5L6.5 23h4.2l1.4-3.7h3.8L17.3 23h4.2L14 5zm0 6.8l1.2 4.3h-2.4l1.2-4.3z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-stage">
+      <div class="loader-3d-box">
+        <div class="loader-face loader-front">
+          <span class="loader-topbar"></span>
+          <span class="loader-letter">A</span>
+        </div>
+        <div class="loader-face loader-back">
+          <span class="loader-topbar"></span>
+          <span class="loader-letter">A</span>
+        </div>
+        <div class="loader-face loader-left"></div>
+        <div class="loader-face loader-right"></div>
+        <div class="loader-face loader-top"></div>
+        <div class="loader-face loader-bottom"></div>
+      </div>
+    </div>
+    <div class="loader-track">
+      <div class="loader-fill" id="loaderFill"></div>
+    </div>
+  </div>
+
+  <!-- Fixed Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="nav-brand" aria-label="Arokiya Gym Home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true">
+          <rect x="0" y="0" width="28" height="28" fill="#EB2027" />
+          <path d="M14 5L6.5 23h4.2l1.4-3.7h3.8L17.3 23h4.2L14 5zm0 6.8l1.2 4.3h-2.4l1.2-4.3z" fill="#FFFFFF" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>AROKIYA</strong>
+        <small>GYM &amp; PERFORMANCE</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#about" class="nav-link active">ABOUT</a>
+      <a href="#programs" class="nav-link">PROGRAMS</a>
+      <a href="#coaches" class="nav-link">COACHES</a>
+      <a href="#results" class="nav-link">RESULTS</a>
+      <a href="#contact" class="nav-link">CONTACT</a>
+      <a href="#news" class="nav-link">NEWS</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="nav-badge-btn" data-open-modal aria-label="Book Free Trial">A</button>
+      <button type="button" class="nav-cta" data-open-modal>
+        GET STARTED <span aria-hidden="true">&rarr;</span>
+      </button>
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Nav -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <button type="button" class="mobile-close" id="mobileClose" aria-label="Close menu">&times;</button>
+    <nav class="mobile-nav-links">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#programs">PROGRAMS</a>
+      <a href="#coaches">COACHES</a>
+      <a href="#results">RESULTS</a>
+      <a href="#news">NEWS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+    <button type="button" class="nav-cta mobile-nav-cta" data-open-modal>
+      GET STARTED <span aria-hidden="true">&rarr;</span>
+    </button>
+  </div>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section class="hero-section" id="home">
+      <div class="hero-intro-wrap">
+        <canvas id="hero-canvas-back" class="hero-canvas hero-canvas-back" aria-hidden="true"></canvas>
+        <div class="hero-title-stack">
+          <h1 class="hero-title-main">AROKIYA</h1>
+          <h2 class="hero-title-sub">GYM</h2>
+        </div>
+        <canvas id="hero-canvas-front" class="hero-canvas hero-canvas-front" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <!-- Section 2: Horizontal Events / Moments Filmstrip Marquee -->
+    <section class="filmstrip-section" aria-label="Gym Moments Gallery">
+      <div class="filmstrip-fade filmstrip-fade-left"></div>
+      <div class="filmstrip-fade filmstrip-fade-right"></div>
+      <div class="filmstrip-viewport">
+        <div class="filmstrip-track" id="filmstripTrack">
+          <figure class="film-card film-tall">
+            <img src="assets/gallery-01.jpg" alt="Arokiya Gym squad flex moment" loading="eager" />
+            <figcaption><span>Squad Flex</span></figcaption>
+          </figure>
+          <figure class="film-card film-tall">
+            <img src="assets/gallery-02.jpg" alt="Arokiya Gym female batch Mettupalayam" loading="eager" />
+            <figcaption><span>Female Batch</span></figcaption>
+          </figure>
+          <figure class="film-card film-wide">
+            <img src="assets/gallery-03.jpg" alt="Arokiya Gym strength floor" loading="eager" />
+            <figcaption><span>Strength Floor</span></figcaption>
+          </figure>
+          <figure class="film-card film-tall">
+            <img src="assets/gallery-04.jpg" alt="Personal coaching lat pulldown session" loading="eager" />
+            <figcaption><span>Personal Coaching</span></figcaption>
+          </figure>
+          <figure class="film-card film-tall">
+            <img src="assets/gallery-05.jpg" alt="Coach guiding form during workout" loading="eager" />
+            <figcaption><span>1-on-1 Form Coaching</span></figcaption>
+          </figure>
+          <figure class="film-card film-tall">
+            <img src="assets/gallery-06.jpg" alt="Arokiya Family Gym Mettupalayam batch" loading="eager" />
+            <figcaption><span>Arokiya Family Batch</span></figcaption>
+          </figure>
+          <figure class="film-card film-tall">
+            <img src="assets/gallery-07.jpg" alt="First Gym of Mettupalayam physique showcase" loading="eager" />
+            <figcaption><span>First Gym of Mettupalayam</span></figcaption>
+          </figure>
+          <figure class="film-card film-tall">
+            <img src="assets/gallery-08.jpg" alt="Core and ab training at Arokiya Gym" loading="eager" />
+            <figcaption><span>Core &amp; Ab Training</span></figcaption>
+          </figure>
+          <figure class="film-card film-tall">
+            <img src="assets/gallery-09.jpg" alt="Daily discipline coaching session" loading="eager" />
+            <figcaption><span>Daily Discipline</span></figcaption>
+          </figure>
+          <figure class="film-card film-tall">
+            <img src="assets/gallery-10.jpg" alt="Mettupalayam competition first prize award" loading="eager" />
+            <figcaption><span>Competition 1st Prize</span></figcaption>
+          </figure>
+          <figure class="film-card film-tall">
+            <img src="assets/gallery-11.jpg" alt="Head coach Master at Arokiya Gym" loading="eager" />
+            <figcaption><span>Master — Head Coach</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Programs Strip (Full-Bleed White Contrast Break) -->
+    <section class="sd-cards" id="programs" aria-label="Training Programs">
+      <article class="sd-card" tabindex="0">
+        <span class="sd-card-num">01</span>
+        <h3 class="sd-card-title">STRENGTH<br />TRAINING</h3>
+        <div class="sd-card-reveal">
+          <p class="sd-card-desc">Progressive barbell systems, competition racks, and calibrated plates engineered to build raw strength safely.</p>
+          <button type="button" class="sd-card-arrow" data-open-modal aria-label="Explore Strength Training">&rarr;</button>
+        </div>
+      </article>
+      <article class="sd-card" tabindex="0">
+        <span class="sd-card-num">02</span>
+        <h3 class="sd-card-title sd-card-title-mixed">Personal<br />Coaching</h3>
+        <div class="sd-card-reveal">
+          <p class="sd-card-desc">Dedicated 1-on-1 biomechanics analysis, custom periodization, and weekly accountability check-ins.</p>
+          <button type="button" class="sd-card-arrow" data-open-modal aria-label="Explore Personal Coaching">&rarr;</button>
+        </div>
+      </article>
+      <article class="sd-card" tabindex="0">
+        <span class="sd-card-num">03</span>
+        <h3 class="sd-card-title">HIIT &amp;<br />CARDIO</h3>
+        <div class="sd-card-reveal">
+          <p class="sd-card-desc">High-output interval blocks on curved treads, ski ergs, sled lanes, and battle ropes for peak conditioning.</p>
+          <button type="button" class="sd-card-arrow" data-open-modal aria-label="Explore HIIT and Cardio">&rarr;</button>
+        </div>
+      </article>
+      <article class="sd-card" tabindex="0">
+        <span class="sd-card-num">04</span>
+        <h3 class="sd-card-title">NUTRITION<br />PLANS</h3>
+        <div class="sd-card-reveal">
+          <p class="sd-card-desc">Sustainable macro frameworks, South Indian &amp; global meal guides, and body-composition tracking.</p>
+          <button type="button" class="sd-card-arrow" data-open-modal aria-label="Explore Nutrition Plans">&rarr;</button>
+        </div>
+      </article>
+      <article class="sd-card" tabindex="0">
+        <span class="sd-card-num">05</span>
+        <h3 class="sd-card-title">MOBILITY &amp;<br />RECOVERY</h3>
+        <div class="sd-card-reveal">
+          <p class="sd-card-desc">Guided decompression, myofascial release, joint longevity drills, and contrast recovery protocols.</p>
+          <button type="button" class="sd-card-arrow" data-open-modal aria-label="Explore Mobility and Recovery">&rarr;</button>
+        </div>
+      </article>
+      <article class="sd-card" tabindex="0">
+        <span class="sd-card-num">06</span>
+        <h3 class="sd-card-title">GROUP<br />CLASSES</h3>
+        <div class="sd-card-reveal">
+          <p class="sd-card-desc">Coach-led small-group sweat sessions built around team energy, timed circuits, and real progression.</p>
+          <button type="button" class="sd-card-arrow" data-open-modal aria-label="Explore Group Classes">&rarr;</button>
+        </div>
+      </article>
+      <article class="sd-card" tabindex="0">
+        <span class="sd-card-num">07</span>
+        <h3 class="sd-card-title">BODY<br />TRANSFORM</h3>
+        <div class="sd-card-reveal">
+          <p class="sd-card-desc">Our signature 12-week overhaul combining training blocks, nutrition coaching, and bi-weekly scans.</p>
+          <button type="button" class="sd-card-arrow" data-open-modal aria-label="Explore Body Transform">&rarr;</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 4: Brand Statement Banner -->
+    <section class="statement-banner" id="about" aria-label="Brand Statement">
+      <p class="statement-copy sr">
+        At <strong>Arokiya Gym</strong>, we bring together <em>science-backed programming, elite coaching,</em> and a relentless <em>passion for human performance</em> to turn everyday members into unstoppable athletes.
+      </p>
+    </section>
+
+    <!-- Section 5: Why Train With Us? + Animated Stats Matrix -->
+    <section class="why-section" aria-label="Why Train With Us">
+      <div class="why-grid">
+        <div class="why-left sr">
+          <div class="eyebrow">
+            <span class="eyebrow-dash"></span>
+            <span>PERFORMANCE &amp; DISCIPLINE</span>
+          </div>
+          <h2 class="why-title">
+            <span class="why-title-white">Why</span>
+            <span class="why-title-red">Train With Us?</span>
+          </h2>
+          <p class="why-desc">
+            Every square foot of Arokiya Gym is designed to eliminate friction and amplify results. From calibrated iron to recovery suites and data-driven coaching, we build habits that outlast every shortcut.
+          </p>
+        </div>
+
+        <div class="stats-matrix" id="statsMatrix">
+          <div class="stat-row sr">
+            <span class="stat-index">01</span>
+            <div class="stat-main">
+              <div class="stat-number">
+                <span class="counter" data-target="2400">0</span><span class="stat-suffix">+</span>
+              </div>
+              <div class="stat-bar"><span data-width="92%"></span></div>
+            </div>
+            <span class="stat-label">ACTIVE<br />MEMBERS</span>
+          </div>
+
+          <div class="stat-row sr">
+            <span class="stat-index">02</span>
+            <div class="stat-main">
+              <div class="stat-number">
+                <span class="counter" data-target="18">0</span><span class="stat-suffix">+</span>
+              </div>
+              <div class="stat-bar"><span data-width="64%"></span></div>
+            </div>
+            <span class="stat-label">CERTIFIED<br />COACHES</span>
+          </div>
+
+          <div class="stat-row sr">
+            <span class="stat-index">03</span>
+            <div class="stat-main">
+              <div class="stat-number">
+                <span class="counter" data-target="15">0</span><span class="stat-suffix">K+</span>
+              </div>
+              <div class="stat-bar"><span data-width="78%"></span></div>
+            </div>
+            <span class="stat-label">SQ. FT.<br />FACILITY</span>
+          </div>
+
+          <div class="stat-row sr">
+            <span class="stat-index">04</span>
+            <div class="stat-main">
+              <div class="stat-number">
+                <span class="counter" data-target="680">0</span><span class="stat-suffix">+</span>
+              </div>
+              <div class="stat-bar"><span data-width="85%"></span></div>
+            </div>
+            <span class="stat-label">TRANSFORMATIONS<br />COMPLETED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Inside Arokiya (Instagram Reels Showcase — @arokiyaabdul) -->
+    <section class="reels-section" id="reels" aria-label="Inside Arokiya Instagram Reels">
+      <div class="reels-header-row sr">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dash"></span>
+            <span>@AROKIYAABDUL &middot; INSTAGRAM REELS</span>
+          </div>
+          <h2 class="section-big-title">
+            INSIDE <span class="text-red">AROKIYA</span>
+          </h2>
+        </div>
+
+        <div class="reels-nav-controls" aria-label="Scroll Reels">
+          <button type="button" class="reels-nav-btn" id="reelsPrev" aria-label="Scroll reels left">&larr;</button>
+          <button type="button" class="reels-nav-btn" id="reelsNext" aria-label="Scroll reels right">&rarr;</button>
+        </div>
+      </div>
+
+      <div class="reels-marquee-wrap">
+        <div class="filmstrip-fade filmstrip-fade-left"></div>
+        <div class="filmstrip-fade filmstrip-fade-right"></div>
+        <div class="reels-viewport" id="reelsViewport">
+          <div class="reels-track" id="reelsTrack" aria-live="polite">
+            <!-- Populated dynamically from reels-config.js -->
+          </div>
+        </div>
+      </div>
+
+      <div class="reels-cta-wrap">
+        <a href="https://www.instagram.com/arokiyaabdul/" target="_blank" rel="noopener noreferrer" class="outline-ig-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span>FOLLOW @AROKIYAABDUL</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 7: Arokiya Coach Squad (Interactive 3D Cylindrical Carousel) -->
+    <section class="team-section" id="coaches" aria-label="Coaching Team">
+      <div class="team-grid">
+        <div class="team-left">
+          <div class="eyebrow sr">
+            <span class="eyebrow-dash"></span>
+            <span>THE PEOPLE BEHIND THE IRON</span>
+          </div>
+          <h2 class="team-title">
+            <span class="ttl-wrap"><span class="ttl-inner">AROKIYA</span></span>
+            <span class="ttl-wrap"><span class="ttl-inner text-red">COACH</span></span>
+            <span class="ttl-wrap"><span class="ttl-inner">SQUAD</span></span>
+          </h2>
+          <p class="team-subtitle sr">
+            STRENGTH COACHES &middot; NUTRITIONISTS<br />
+            ATHLETES &middot; MOBILITY SPECIALISTS
+          </p>
+        </div>
+
+        <div class="team-right">
+          <div class="carousel-stage" id="carouselStage" aria-label="Draggable 3D coach carousel">
+            <div class="carousel-ring" id="carouselRing">
+              <div class="coach-card" style="--bg: linear-gradient(160deg, #ff2a85, #5e002d); --glow: rgba(255,42,133,0.45);">
+                <img src="assets/personal-coaching.jpg" alt="Coach Vikram" draggable="false" />
+                <div class="coach-info">
+                  <span>HEAD OF STRENGTH</span>
+                  <strong>VIKRAM</strong>
+                </div>
+              </div>
+              <div class="coach-card" style="--bg: linear-gradient(160deg, #EB2027, #4a0406); --glow: rgba(235,32,39,0.5);">
+                <img src="assets/strength-training.jpg" alt="Coach Ananya" draggable="false" />
+                <div class="coach-info">
+                  <span>POWERLIFTING LEAD</span>
+                  <strong>ANANYA</strong>
+                </div>
+              </div>
+              <div class="coach-card" style="--bg: linear-gradient(160deg, #7c3aed, #240b4d); --glow: rgba(124,58,237,0.45);">
+                <img src="assets/cardio-studio.jpg" alt="Coach Siddharth" draggable="false" />
+                <div class="coach-info">
+                  <span>HIIT &amp; METCON</span>
+                  <strong>SIDDHARTH</strong>
+                </div>
+              </div>
+              <div class="coach-card" style="--bg: linear-gradient(160deg, #f97316, #521d00); --glow: rgba(249,115,22,0.45);">
+                <img src="assets/group-hiit.jpg" alt="Coach Priya" draggable="false" />
+                <div class="coach-info">
+                  <span>NUTRITION COACH</span>
+                  <strong>PRIYA</strong>
+                </div>
+              </div>
+              <div class="coach-card" style="--bg: linear-gradient(160deg, #eab308, #422e00); --glow: rgba(234,179,8,0.45);">
+                <img src="assets/recovery-zone.jpg" alt="Coach Dev" draggable="false" />
+                <div class="coach-info">
+                  <span>MOBILITY LAB</span>
+                  <strong>DEV</strong>
+                </div>
+              </div>
+              <div class="coach-card" style="--bg: linear-gradient(160deg, #2563eb, #081c4d); --glow: rgba(37,99,235,0.45);">
+                <img src="assets/hero-floor.jpg" alt="Coach Nisha" draggable="false" />
+                <div class="coach-info">
+                  <span>HYPERTROPHY</span>
+                  <strong>NISHA</strong>
+                </div>
+              </div>
+              <div class="coach-card" style="--bg: linear-gradient(160deg, #10b981, #043625); --glow: rgba(16,185,129,0.45);">
+                <img src="assets/personal-coaching.jpg" alt="Coach Surya" draggable="false" />
+                <div class="coach-info">
+                  <span>CONDITIONING</span>
+                  <strong>SURYA</strong>
+                </div>
+              </div>
+              <div class="coach-card" style="--bg: linear-gradient(160deg, #e11d48, #400516); --glow: rgba(225,29,72,0.45);">
+                <img src="assets/strength-training.jpg" alt="Coach Kavya" draggable="false" />
+                <div class="coach-info">
+                  <span>RECOMP SPECIALIST</span>
+                  <strong>KAVYA</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="carousel-hint">&larr; DRAG TO SPIN &nbsp;&nbsp;&nbsp; SCROLL TO ACCELERATE &rarr;</p>
+        </div>
+      </div>
+
+      <div class="team-bottom-meta">
+        <span class="team-count">8 COACHES</span>
+        <a href="#home" class="team-back-link">&larr; BACK TO HOME</a>
+      </div>
+    </section>
+
+    <!-- Section 8: Our Results (3x2 Case Studies Grid) -->
+    <section class="works-section" id="results" aria-label="Member Transformation Results">
+      <div class="section-header-left sr">
+        <div class="eyebrow">
+          <span class="eyebrow-dash"></span>
+          <span>CASE STUDIES &amp; TRANSFORMATIONS</span>
+        </div>
+        <h2 class="section-big-title">
+          OUR <span class="text-red">RESULTS</span>
+        </h2>
+      </div>
+
+      <div class="works-grid">
+        <!-- Card 1 -->
+        <article class="work-card sr">
+          <div class="work-slider" data-slider>
+            <img src="assets/strength-training.jpg" alt="Fat loss transformation slide 1" class="active" />
+            <img src="assets/hero-floor.jpg" alt="Fat loss transformation slide 2" />
+            <img src="assets/personal-coaching.jpg" alt="Fat loss transformation slide 3" />
+            <div class="slider-dots">
+              <button type="button" class="active" aria-label="Slide 1"></button>
+              <button type="button" aria-label="Slide 2"></button>
+              <button type="button" aria-label="Slide 3"></button>
+            </div>
+          </div>
+          <div class="work-meta">
+            <div class="work-brand">
+              <span class="work-mono">K</span>
+              <span>Karthik S.</span>
+            </div>
+            <span class="real-badge">REAL RESULT</span>
+          </div>
+          <h3 class="work-title">96kg &rarr; 78kg in 12 Weeks</h3>
+          <div class="work-tags">
+            <span>Fat Loss</span>
+            <span>Nutrition</span>
+          </div>
+          <div class="work-divider"></div>
+          <div class="work-footer">
+            <p>Structured strength split with sustainable macro tracking and weekly check-ins.</p>
+            <button type="button" class="pill-red-btn" data-open-modal>VIEW STORY &rarr;</button>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="work-card sr">
+          <div class="work-slider" data-slider>
+            <img src="assets/group-hiit.jpg" alt="HIIT endurance slide 1" class="active" />
+            <img src="assets/cardio-studio.jpg" alt="HIIT endurance slide 2" />
+            <img src="assets/hero-floor.jpg" alt="HIIT endurance slide 3" />
+            <div class="slider-dots">
+              <button type="button" class="active" aria-label="Slide 1"></button>
+              <button type="button" aria-label="Slide 2"></button>
+              <button type="button" aria-label="Slide 3"></button>
+            </div>
+          </div>
+          <div class="work-meta">
+            <div class="work-brand">
+              <span class="work-mono">D</span>
+              <span>Divya N.</span>
+            </div>
+            <span class="real-badge">REAL RESULT</span>
+          </div>
+          <h3 class="work-title">45kg &rarr; 105kg Deadlift</h3>
+          <div class="work-tags">
+            <span>Strength</span>
+            <span>Powerlifting</span>
+          </div>
+          <div class="work-divider"></div>
+          <div class="work-footer">
+            <p>16-week progressive barbell cycle guided by biomechanics coaching.</p>
+            <button type="button" class="pill-red-btn" data-open-modal>VIEW STORY &rarr;</button>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="work-card sr">
+          <div class="work-slider" data-slider>
+            <img src="assets/cardio-studio.jpg" alt="Endurance transformation slide 1" class="active" />
+            <img src="assets/group-hiit.jpg" alt="Endurance transformation slide 2" />
+            <img src="assets/recovery-zone.jpg" alt="Endurance transformation slide 3" />
+            <div class="slider-dots">
+              <button type="button" class="active" aria-label="Slide 1"></button>
+              <button type="button" aria-label="Slide 2"></button>
+              <button type="button" aria-label="Slide 3"></button>
+            </div>
+          </div>
+          <div class="work-meta">
+            <div class="work-brand">
+              <span class="work-mono">A</span>
+              <span>Arjun R.</span>
+            </div>
+            <span class="real-badge">REAL RESULT</span>
+          </div>
+          <h3 class="work-title">Sub-1:45 Half Marathon</h3>
+          <div class="work-tags">
+            <span>Conditioning</span>
+            <span>Endurance</span>
+          </div>
+          <div class="work-divider"></div>
+          <div class="work-footer">
+            <p>Hybrid run-and-strength block pairing curved tread intervals with leg durability.</p>
+            <button type="button" class="pill-red-btn" data-open-modal>VIEW STORY &rarr;</button>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="work-card sr">
+          <div class="work-slider" data-slider>
+            <img src="assets/personal-coaching.jpg" alt="Recomp slide 1" class="active" />
+            <img src="assets/strength-training.jpg" alt="Recomp slide 2" />
+            <img src="assets/hero-floor.jpg" alt="Recomp slide 3" />
+            <div class="slider-dots">
+              <button type="button" class="active" aria-label="Slide 1"></button>
+              <button type="button" aria-label="Slide 2"></button>
+              <button type="button" aria-label="Slide 3"></button>
+            </div>
+          </div>
+          <div class="work-meta">
+            <div class="work-brand">
+              <span class="work-mono">R</span>
+              <span>Rohan K.</span>
+            </div>
+            <span class="real-badge">REAL RESULT</span>
+          </div>
+          <h3 class="work-title">+7.2kg Lean Muscle Gain</h3>
+          <div class="work-tags">
+            <span>Hypertrophy</span>
+            <span>Coaching</span>
+          </div>
+          <div class="work-divider"></div>
+          <div class="work-footer">
+            <p>High-volume hypertrophy protocol matched with high-protein meal timing.</p>
+            <button type="button" class="pill-red-btn" data-open-modal>VIEW STORY &rarr;</button>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="work-card sr">
+          <div class="work-slider" data-slider>
+            <img src="assets/recovery-zone.jpg" alt="Mobility recovery slide 1" class="active" />
+            <img src="assets/personal-coaching.jpg" alt="Mobility recovery slide 2" />
+            <img src="assets/cardio-studio.jpg" alt="Mobility recovery slide 3" />
+            <div class="slider-dots">
+              <button type="button" class="active" aria-label="Slide 1"></button>
+              <button type="button" aria-label="Slide 2"></button>
+              <button type="button" aria-label="Slide 3"></button>
+            </div>
+          </div>
+          <div class="work-meta">
+            <div class="work-brand">
+              <span class="work-mono">M</span>
+              <span>Meera P.</span>
+            </div>
+            <span class="real-badge">REAL RESULT</span>
+          </div>
+          <h3 class="work-title">Zero Pain Back To Lifting</h3>
+          <div class="work-tags">
+            <span>Mobility</span>
+            <span>Recovery</span>
+          </div>
+          <div class="work-divider"></div>
+          <div class="work-footer">
+            <p>Post-injury rebuild restoring full hip depth and overhead stability in 10 weeks.</p>
+            <button type="button" class="pill-red-btn" data-open-modal>VIEW STORY &rarr;</button>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="work-card sr">
+          <div class="work-slider" data-slider>
+            <img src="assets/hero-floor.jpg" alt="Group challenge slide 1" class="active" />
+            <img src="assets/group-hiit.jpg" alt="Group challenge slide 2" />
+            <img src="assets/strength-training.jpg" alt="Group challenge slide 3" />
+            <div class="slider-dots">
+              <button type="button" class="active" aria-label="Slide 1"></button>
+              <button type="button" aria-label="Slide 2"></button>
+              <button type="button" aria-label="Slide 3"></button>
+            </div>
+          </div>
+          <div class="work-meta">
+            <div class="work-brand">
+              <span class="work-mono">S</span>
+              <span>6AM Crew</span>
+            </div>
+            <span class="real-badge">REAL RESULT</span>
+          </div>
+          <h3 class="work-title">240+ Combined kg Lost</h3>
+          <div class="work-tags">
+            <span>Group Class</span>
+            <span>Challenge</span>
+          </div>
+          <div class="work-divider"></div>
+          <div class="work-footer">
+            <p>Our flagship seasonal 90-day community challenge with 94% completion rate.</p>
+            <button type="button" class="pill-red-btn" data-open-modal>VIEW STORY &rarr;</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 9: News (Featured Story Carousel) -->
+    <section class="news-section" id="news" aria-label="Featured News">
+      <div class="section-header-left sr">
+        <div class="eyebrow">
+          <span class="eyebrow-dash"></span>
+          <span>FEATURED STORY</span>
+        </div>
+        <h2 class="section-big-title">NEWS</h2>
+      </div>
+
+      <div class="news-slider-wrap sr">
+        <div class="news-slides" id="newsSlides">
+          <!-- Slide 1 -->
+          <article class="news-card active">
+            <div class="news-media">
+              <div class="news-collage">
+                <img src="assets/hero-floor.jpg" alt="Arokiya Championship main arena" />
+                <img src="assets/strength-training.jpg" alt="Heavy lift highlight" />
+                <img src="assets/group-hiit.jpg" alt="HIIT heat competitors" />
+              </div>
+            </div>
+            <div class="news-content">
+              <span class="news-badge">CHAMPIONSHIP</span>
+              <span class="news-cat">COMMUNITY EVENT</span>
+              <h3 class="news-headline">Arokiya Open Strength Meet Draws 300+ Athletes Across South India</h3>
+              <p class="news-desc">
+                Our annual powerlifting and hybrid conditioning showdown broke every attendance and total-weight record, spotlighting everyday members lifting beside national medalists.
+              </p>
+              <div class="news-divider"></div>
+              <div class="news-stats">
+                <div><strong>300+</strong><span>ATHLETES</span></div>
+                <div><strong>18</strong><span>NEW RECORDS</span></div>
+                <div><strong>2 DAYS</strong><span>OF COMPETITION</span></div>
+              </div>
+              <button type="button" class="news-link" data-open-modal>JOIN NEXT MEET &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Slide 2 -->
+          <article class="news-card">
+            <div class="news-media">
+              <div class="news-collage">
+                <img src="assets/recovery-zone.jpg" alt="New recovery suite" />
+                <img src="assets/cardio-studio.jpg" alt="New curved treadmill row" />
+                <img src="assets/personal-coaching.jpg" alt="Coaching expansion" />
+              </div>
+            </div>
+            <div class="news-content">
+              <span class="news-badge">NEW WING</span>
+              <span class="news-cat">FACILITY UPGRADE</span>
+              <h3 class="news-headline">Introducing the All-New 3,500 Sq. Ft. Recovery &amp; Mobility Lab</h3>
+              <p class="news-desc">
+                Equipped with guided stretching bays, percussion therapy zones, contrast recovery access, and dedicated physio assessment rooms — included with every Elite membership.
+              </p>
+              <div class="news-divider"></div>
+              <div class="news-stats">
+                <div><strong>3.5K</strong><span>NEW SQ. FT.</span></div>
+                <div><strong>6</strong><span>RECOVERY BAYS</span></div>
+                <div><strong>7 DAYS</strong><span>OPEN ACCESS</span></div>
+              </div>
+              <button type="button" class="news-link" data-open-modal>BOOK A TOUR &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Slide 3 -->
+          <article class="news-card">
+            <div class="news-media">
+              <div class="news-collage">
+                <img src="assets/group-hiit.jpg" alt="12-Week transformation cohort" />
+                <img src="assets/personal-coaching.jpg" alt="Coach check-in" />
+                <img src="assets/strength-training.jpg" alt="Progress day" />
+              </div>
+            </div>
+            <div class="news-content">
+              <span class="news-badge">COHORT 09</span>
+              <span class="news-cat">TRANSFORMATION</span>
+              <h3 class="news-headline">Applications Now Open for the 2027 12-Week Body Overhaul</h3>
+              <p class="news-desc">
+                Limited to 40 focused participants. Includes full gym access, personalized training splits, Indian macro meal plans, body scans, and direct coach WhatsApp support.
+              </p>
+              <div class="news-divider"></div>
+              <div class="news-stats">
+                <div><strong>40</strong><span>TOTAL SPOTS</span></div>
+                <div><strong>12 WKS</strong><span>PROGRAM</span></div>
+                <div><strong>94%</strong><span>COMPLETION</span></div>
+              </div>
+              <button type="button" class="news-link" data-open-modal>RESERVE SPOT &rarr;</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="news-controls">
+          <button type="button" class="news-arrow" id="newsPrev" aria-label="Previous story">&larr;</button>
+          <div class="news-dots" id="newsDots">
+            <button type="button" class="active" aria-label="Story 1"></button>
+            <button type="button" aria-label="Story 2"></button>
+            <button type="button" aria-label="Story 3"></button>
+          </div>
+          <button type="button" class="news-arrow" id="newsNext" aria-label="Next story">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 10: Our Top Partners (Logo Marquee) -->
+    <section class="partners-section" aria-label="Brand Partners">
+      <div class="partners-header sr">
+        <span class="partners-eyebrow">TRUSTED BY</span>
+        <h2 class="partners-title">OUR TOP <span class="text-red">PARTNERS.</span></h2>
+      </div>
+
+      <div class="partners-marquee-wrap">
+        <div class="filmstrip-fade filmstrip-fade-left"></div>
+        <div class="filmstrip-fade filmstrip-fade-right"></div>
+        <div class="partners-track" id="partnersTrack">
+          <div class="partner-tile">ROGUE</div>
+          <div class="partner-tile">ELEIKO</div>
+          <div class="partner-tile">CONCEPT2</div>
+          <div class="partner-tile">ON</div>
+          <div class="partner-tile">NIKE</div>
+          <div class="partner-tile">WHOOP</div>
+          <div class="partner-tile">MYPROTEIN</div>
+          <div class="partner-tile">THERAGUN</div>
+          <div class="partner-tile">ASSAULT</div>
+          <div class="partner-tile">GYMSHARK</div>
+          <div class="partner-tile">INBODY</div>
+          <div class="partner-tile">RED BULL</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 11: Contact & Footer -->
+    <section class="contact-section" id="contact" aria-label="Contact Arokiya Gym">
+      <div class="contact-watermark" aria-hidden="true">CONTACT</div>
+      <div class="contact-grid">
+        <div class="contact-left sr">
+          <div class="eyebrow">
+            <span class="eyebrow-dash"></span>
+            <span>READY TO TRAIN?</span>
+          </div>
+          <div class="contact-red-line"></div>
+          <h2 class="contact-big-title">
+            <span class="stroke-text">LET'S</span>
+            <span class="solid-white">TRAIN</span>
+            <span class="solid-red">TOGETHER.</span>
+          </h2>
+        </div>
+
+        <div class="contact-right sr-right">
+          <button type="button" class="contact-pill-cta" data-open-modal>
+            GET STARTED <span aria-hidden="true">&rarr;</span>
+          </button>
+
+          <div class="contact-cards">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <span class="cc-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </span>
+              <span class="cc-body">
+                <strong>INSTAGRAM</strong>
+                <small>@arokiyagym</small>
+              </span>
+              <span class="cc-arrow">&rarr;</span>
+            </a>
+
+            <a href="tel:+919876543210" class="contact-card">
+              <span class="cc-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </span>
+              <span class="cc-body">
+                <strong>WHATSAPP</strong>
+                <small>+91 98765 43210</small>
+              </span>
+              <span class="cc-arrow">&rarr;</span>
+            </a>
+
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <span class="cc-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="2.5" y="5" width="19" height="14" rx="4"></rect>
+                  <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"></polygon>
+                </svg>
+              </span>
+              <span class="cc-body">
+                <strong>YOUTUBE</strong>
+                <small>Arokiya Gym TV</small>
+              </span>
+              <span class="cc-arrow">&rarr;</span>
+            </a>
+
+            <div class="contact-card contact-card-static">
+              <span class="cc-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"></path>
+                  <circle cx="12" cy="9.5" r="2.5"></circle>
+                </svg>
+              </span>
+              <span class="cc-body">
+                <strong>LOCATION</strong>
+                <small>MG Road Fitness District, Chennai, India</small>
+              </span>
+            </div>
+
+            <a href="mailto:hello@arokiyagym.com" class="contact-card">
+              <span class="cc-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="M3 7l9 6 9-6"></path>
+                </svg>
+              </span>
+              <span class="cc-body">
+                <strong>EMAIL</strong>
+                <small>hello@arokiyagym.com</small>
+              </span>
+              <span class="cc-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a href="#home" class="footer-brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true">
+          <rect x="0" y="0" width="28" height="28" fill="#EB2027" />
+          <path d="M14 5L6.5 23h4.2l1.4-3.7h3.8L17.3 23h4.2L14 5zm0 6.8l1.2 4.3h-2.4l1.2-4.3z" fill="#FFFFFF" />
+        </svg>
+      </span>
+      <span class="footer-brand-name">AROKIYA <span>GYM</span></span>
+    </a>
+    <p class="footer-copy">&copy; 2026 Arokiya Gym. All rights reserved.</p>
+  </footer>
+
+  <!-- Floating Back to Top -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Free Trial / Join Modal -->
+  <div class="modal-backdrop" id="trialModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="eyebrow">
+        <span class="eyebrow-dash"></span>
+        <span>FREE 3-DAY PASS</span>
+      </div>
+      <h2 id="modalTitle" class="modal-title">START AT <span class="text-red">AROKIYA</span></h2>
+      <p class="modal-sub">Claim your complimentary tour, body scan, and coach consultation.</p>
+      <form id="trialForm" class="modal-form">
+        <label>
+          <span>FULL NAME</span>
+          <input type="text" name="name" placeholder="Your name" autocomplete="name" required />
+        </label>
+        <label>
+          <span>PHONE / WHATSAPP</span>
+          <input type="tel" name="phone" placeholder="+91 98765 43210" autocomplete="tel" required />
+        </label>
+        <label>
+          <span>PRIMARY GOAL</span>
+          <select name="goal" required>
+            <option value="Strength &amp; Muscle">Strength &amp; Muscle</option>
+            <option value="Fat Loss Transformation">Fat Loss Transformation</option>
+            <option value="HIIT &amp; Conditioning">HIIT &amp; Conditioning</option>
+            <option value="Personal Coaching">Personal Coaching</option>
+            <option value="Mobility &amp; Recovery">Mobility &amp; Recovery</option>
+          </select>
+        </label>
+        <button type="submit" class="contact-pill-cta modal-submit">BOOK MY PASS &rarr;</button>
+      </form>
+      <p class="modal-success" id="modalSuccess" hidden>
+        You're in! Our head coach will reach out on WhatsApp within 2 hours to schedule your first session.
+      </p>
+    </div>
+  </div>
+
+  <!-- Instagram Reel Embed Modal -->
+  <div class="modal-backdrop reel-modal-backdrop" id="reelModal" aria-hidden="true">
+    <div class="reel-modal-dialog" role="dialog" aria-modal="true" aria-label="Instagram Reel Player">
+      <button type="button" class="modal-close" id="reelModalClose" aria-label="Close Reel player">&times;</button>
+      <div class="reel-embed-frame-wrap" id="reelEmbedWrap"></div>
+      <a href="https://www.instagram.com/arokiyaabdul/reels/" target="_blank" rel="noopener noreferrer" class="reel-modal-external" id="reelModalExternal">
+        OPEN ON INSTAGRAM &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- GSAP 3 + ScrollTrigger for Smooth Reel Animations -->
+  <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <!-- Three.js for Dual-Layer Glossy 3D Red Starbursts -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="reels-config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

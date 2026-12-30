@@ -1,8 +1,11 @@
 /* =========================================================
-   AROKIYA GYM — Interactive Logic & Three.js Hero Starbursts
+   SS CAR DECOR — Interactive Logic, Store Sync & 3D Hero
+   Coimbatore, Tamil Nadu, India
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const store = window.SSCarStore ? window.SSCarStore.load() : null;
+
   /* ---------------------------------------------------------
      1. Page Loader (3D Cube + Progress Bar)
      --------------------------------------------------------- */
@@ -25,7 +28,256 @@ document.addEventListener('DOMContentLoaded', () => {
   }, 110);
 
   /* ---------------------------------------------------------
-     2. Navbar Scroll State & Active Link Highlight
+     2. Populate Dynamic Content from Store (Admin Synced)
+     --------------------------------------------------------- */
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  let openEnquiryModal = () => { };
+
+  if (store) {
+    // Contact & Business Info
+    const b = store.business;
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val) el.textContent = val;
+    };
+    const setHref = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val) el.href = val;
+    };
+
+    setText('heroLocationLabel', (b.city || 'Coimbatore, Tamil Nadu').toUpperCase());
+    setText('galleryEyebrow', `${(b.instagram || '@sscardecor_cbe').toUpperCase()} · MODIFICATION GALLERY`);
+    setText('contactPhoneText', b.phone);
+    setText('contactIgText', b.instagram);
+    setText('contactEmailText', b.email);
+    setText('contactAddressText', b.location);
+    setText('contactHoursText', b.hours);
+
+    setHref('contactWaLink', window.SSCarStore.buildWhatsAppUrl());
+    setHref('contactIgLink', b.instagramUrl);
+    setHref('contactEmailLink', `mailto:${b.email}`);
+    setHref('contactMapsLink', b.mapsUrl);
+
+    const mapIframe = document.getElementById('contactMapIframe');
+    if (mapIframe && b.mapsEmbed) mapIframe.src = b.mapsEmbed;
+
+    // 2a. Filmstrip Marquee (from gallery)
+    const filmstripTrack = document.getElementById('filmstripTrack');
+    if (filmstripTrack && store.gallery.length) {
+      const cardsHtml = store.gallery
+        .map((item, idx) => {
+          const cls = idx === 0 || idx === 4 ? 'film-card film-wide' : 'film-card film-tall';
+          return `
+            <figure class="${cls}">
+              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.caption)}" loading="eager" />
+              <figcaption><span>${escapeHtml(item.caption)}</span></figcaption>
+            </figure>
+          `;
+        })
+        .join('');
+      filmstripTrack.innerHTML = cardsHtml + cardsHtml;
+    }
+
+    // 2b. 8 Product Categories White Strip
+    const categoriesEl = document.getElementById('categories');
+    if (categoriesEl && store.categories.length) {
+      categoriesEl.innerHTML = store.categories
+        .map((cat) => {
+          const titleHtml = escapeHtml(cat.shortTitle || cat.name).replace(/\n/g, '<br />');
+          return `
+            <article class="sd-card" tabindex="0" data-cat-filter="${escapeHtml(cat.name)}">
+              <span class="sd-card-num">${escapeHtml(cat.num || '')}</span>
+              <h3 class="sd-card-title">${titleHtml}</h3>
+              <div class="sd-card-reveal">
+                <p class="sd-card-desc">${escapeHtml(cat.description)}</p>
+                <button type="button" class="sd-card-arrow" data-select-category="${escapeHtml(cat.name)}" aria-label="View ${escapeHtml(cat.name)}">&rarr;</button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // 2c. Populate Enquiry Dropdown Categories
+    const interestSelect = document.getElementById('enquiryInterest');
+    if (interestSelect && store.categories.length) {
+      const opts = store.categories.map((c) => c.name);
+      if (!opts.includes('Custom Car Modifications')) opts.push('Custom Car Modifications');
+      interestSelect.innerHTML = opts
+        .map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
+        .join('');
+    }
+
+    // 2d. Services 3D Cylindrical Carousel
+    const carouselRing = document.getElementById('carouselRing');
+    const serviceCountLabel = document.getElementById('serviceCountLabel');
+    if (carouselRing && store.services.length) {
+      carouselRing.innerHTML = store.services
+        .map(
+          (srv) => `
+          <div class="coach-card" style="--bg: ${escapeHtml(srv.gradient || 'linear-gradient(160deg, #EB2027, #4a0406)')}; --glow: ${escapeHtml(srv.glow || 'rgba(235,32,39,0.45)')};">
+            <img src="${escapeHtml(srv.image)}" alt="${escapeHtml(srv.title)}" draggable="false" />
+            <div class="coach-info">
+              <span>${escapeHtml(srv.role)}</span>
+              <strong>${escapeHtml(srv.title)}</strong>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+      if (serviceCountLabel) {
+        serviceCountLabel.textContent = `${store.services.length} SERVICES`;
+      }
+    }
+
+    // 2e. Products Grid + Filter Pills
+    const filterBar = document.getElementById('productFilters');
+    const productsGrid = document.getElementById('productsGrid');
+    let activeCategory = 'ALL';
+
+    const renderProducts = (catName) => {
+      if (!productsGrid) return;
+      activeCategory = catName;
+      const list =
+        catName === 'ALL'
+          ? store.products
+          : store.products.filter((p) => p.category.toLowerCase() === catName.toLowerCase());
+
+      if (!list.length) {
+        productsGrid.innerHTML = `
+          <div class="work-card sr in-view" style="grid-column: 1 / -1; text-align: center; padding: 48px 24px;">
+            <h3 class="work-title">No products in this category yet</h3>
+            <p style="color: rgba(255,255,255,0.65); margin-top: 8px;">Add products from the Admin Dashboard or enquire on WhatsApp for custom sourcing.</p>
+          </div>
+        `;
+        return;
+      }
+
+      productsGrid.innerHTML = list
+        .map((p) => {
+          const initial = (p.category || 'S').charAt(0).toUpperCase();
+          const tags = Array.isArray(p.tags) ? p.tags : [];
+          return `
+            <article class="work-card sr in-view">
+              <div class="work-slider">
+                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="product-card-img active" loading="lazy" />
+              </div>
+              <div class="work-meta">
+                <div class="work-brand">
+                  <span class="work-mono">${escapeHtml(initial)}</span>
+                  <span>${escapeHtml(p.category)}</span>
+                </div>
+                <span class="real-badge">${escapeHtml(p.badge || 'IN STOCK')}</span>
+              </div>
+              <h3 class="work-title">${escapeHtml(p.name)}</h3>
+              <div class="product-price">${escapeHtml(p.price || 'Contact for Price')}</div>
+              <div class="work-tags">
+                ${tags.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}
+              </div>
+              <div class="work-divider"></div>
+              <div class="work-footer">
+                <p>${escapeHtml(p.description)}</p>
+                <button type="button" class="pill-red-btn" data-enquire-product="${escapeHtml(p.name)}" data-enquire-cat="${escapeHtml(p.category)}">
+                  ENQUIRE &rarr;
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      productsGrid.querySelectorAll('[data-enquire-product]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openEnquiryModal(btn.dataset.enquireCat, `Hi SS CAR DECOR, I'm interested in: ${btn.dataset.enquireProduct}`);
+        });
+      });
+
+      if (filterBar) {
+        filterBar.querySelectorAll('.filter-pill').forEach((pill) => {
+          pill.classList.toggle('active', pill.dataset.filter === catName);
+        });
+      }
+    };
+
+    if (filterBar) {
+      const catNames = ['ALL', ...store.categories.map((c) => c.name)];
+      filterBar.innerHTML = catNames
+        .map(
+          (name) =>
+            `<button type="button" class="filter-pill ${name === 'ALL' ? 'active' : ''}" data-filter="${escapeHtml(
+              name
+            )}">${escapeHtml(name === 'ALL' ? 'All Products' : name.replace(/^Car\s+/i, '').replace(/\s+Accessories$/i, ''))}</button>`
+        )
+        .join('');
+
+      filterBar.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => renderProducts(pill.dataset.filter));
+      });
+    }
+
+    renderProducts('ALL');
+
+    // Category card click -> scroll to Products & filter
+    if (categoriesEl) {
+      categoriesEl.querySelectorAll('[data-select-category]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          renderProducts(btn.dataset.selectCategory);
+          const prodSec = document.getElementById('products');
+          if (prodSec) prodSec.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    // 2f. Customer Reviews Slider
+    const newsSlides = document.getElementById('newsSlides');
+    const newsDotsWrap = document.getElementById('newsDots');
+    if (newsSlides && newsDotsWrap && store.reviews.length) {
+      newsSlides.innerHTML = store.reviews
+        .map((rev, i) => {
+          const imgs = Array.isArray(rev.images) ? rev.images.slice(0, 3) : [];
+          const stats = Array.isArray(rev.stats) ? rev.stats : [];
+          return `
+            <article class="news-card ${i === 0 ? 'active' : ''}">
+              <div class="news-media">
+                <div class="news-collage">
+                  ${imgs.map((src) => `<img src="${escapeHtml(src)}" alt="${escapeHtml(rev.category)}" loading="lazy" />`).join('')}
+                </div>
+              </div>
+              <div class="news-content">
+                <span class="news-badge">${escapeHtml(rev.badge)}</span>
+                <span class="news-cat">${escapeHtml(rev.category)}</span>
+                <h3 class="news-headline">${escapeHtml(rev.headline)}</h3>
+                <p class="news-desc">${escapeHtml(rev.text)}</p>
+                <p class="review-author-line">&mdash; ${escapeHtml(rev.author)}</p>
+                <div class="news-divider"></div>
+                <div class="news-stats">
+                  ${stats
+              .map((s) => `<div><strong>${escapeHtml(s.value)}</strong><span>${escapeHtml(s.label)}</span></div>`)
+              .join('')}
+                </div>
+                <button type="button" class="news-link" data-open-modal>BOOK SIMILAR UPGRADE &rarr;</button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      newsDotsWrap.innerHTML = store.reviews
+        .map((_, i) => `<button type="button" class="${i === 0 ? 'active' : ''}" aria-label="Review ${i + 1}"></button>`)
+        .join('');
+    }
+  }
+
+  /* ---------------------------------------------------------
+     3. Navbar Scroll State & Active Link Highlight
      --------------------------------------------------------- */
   const navbar = document.getElementById('navbar');
   const backToTop = document.getElementById('backToTop');
@@ -58,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---------------------------------------------------------
-     3. Mobile Navigation Overlay
+     4. Mobile Navigation Overlay
      --------------------------------------------------------- */
   const hamburgerBtn = document.getElementById('hamburgerBtn');
   const mobileNav = document.getElementById('mobileNav');
@@ -79,18 +331,17 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------------------------------------------------------
-     4. Duplicate Seamless Marquee Tracks & Init Reels Showcase
+     5. Duplicate Brands Marquee & Init Gallery Showcase
      --------------------------------------------------------- */
-  ['filmstripTrack', 'partnersTrack'].forEach((id) => {
-    const track = document.getElementById(id);
-    if (!track) return;
-    track.innerHTML += track.innerHTML;
-  });
+  const partnersTrack = document.getElementById('partnersTrack');
+  if (partnersTrack) {
+    partnersTrack.innerHTML += partnersTrack.innerHTML;
+  }
 
-  initInstagramReels();
+  initGalleryShowcase(store ? store.gallery : null, (cat, msg) => openEnquiryModal(cat, msg));
 
   /* ---------------------------------------------------------
-     5. Mobile Tap-to-Reveal for Programs Strip
+     6. Mobile Tap-to-Reveal for Categories Strip
      --------------------------------------------------------- */
   const sdCards = document.querySelectorAll('.sd-card');
   sdCards.forEach((card) => {
@@ -103,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ---------------------------------------------------------
-     6. Scroll Reveal & Animated Stat Counters
+     7. Scroll Reveal & Animated Stat Counters
      --------------------------------------------------------- */
   const revealObserver = new IntersectionObserver(
     (entries, obs) => {
@@ -113,14 +364,13 @@ document.addEventListener('DOMContentLoaded', () => {
         obs.unobserve(entry.target);
       });
     },
-    { threshold: 0.16 }
+    { threshold: 0.14 }
   );
 
   document.querySelectorAll('.sr, .sr-right, .ttl-wrap').forEach((el) => {
     revealObserver.observe(el);
   });
 
-  // Animated Counters + Red Progress Bars
   const statsMatrix = document.getElementById('statsMatrix');
   if (statsMatrix) {
     const statObserver = new IntersectionObserver(
@@ -151,101 +401,83 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ---------------------------------------------------------
-     7. Dual-Layer Three.js Glossy 3D Red Starbursts (Hero)
+     8. Dual-Layer Three.js Starbursts + Scroll Video Scrub
      --------------------------------------------------------- */
   initHeroStarbursts();
+  initHeroScrollVideo();
 
   /* ---------------------------------------------------------
-     8. Interactive 3D Cylindrical Coach Carousel
+     9. Interactive 3D Cylindrical Services Carousel
      --------------------------------------------------------- */
   const ring = document.getElementById('carouselRing');
   const stage = document.getElementById('carouselStage');
   if (ring && stage) {
     const cards = Array.from(ring.querySelectorAll('.coach-card'));
-    const count = cards.length;
-    const step = 360 / count;
-    let radius = window.innerWidth < 640 ? 250 : 340;
-    let angle = 0;
-    let velocity = 0.14;
-    let isDragging = false;
-    let lastX = 0;
+    if (cards.length) {
+      const count = cards.length;
+      const step = 360 / count;
+      let radius = window.innerWidth < 640 ? 240 : 325;
+      let angle = 0;
+      let velocity = 0.14;
+      let isDragging = false;
+      let lastX = 0;
 
-    const layoutCards = () => {
-      radius = window.innerWidth < 640 ? 240 : 335;
-      cards.forEach((card, i) => {
-        const theta = i * step;
-        card.style.transform = `rotateY(${theta}deg) translateZ(${radius}px)`;
-      });
-    };
-    layoutCards();
-    window.addEventListener('resize', layoutCards);
+      const layoutCards = () => {
+        radius = window.innerWidth < 640 ? 235 : 325;
+        cards.forEach((card, i) => {
+          const theta = i * step;
+          card.style.transform = `rotateY(${theta}deg) translateZ(${radius}px)`;
+        });
+      };
+      layoutCards();
+      window.addEventListener('resize', layoutCards);
 
-    const animateRing = () => {
-      if (!isDragging) {
-        angle += velocity;
-        velocity += (0.14 - velocity) * 0.04;
-      }
-      ring.style.transform = `rotateX(-6deg) rotateY(${angle}deg)`;
-      requestAnimationFrame(animateRing);
-    };
-    animateRing();
+      const animateRing = () => {
+        if (!isDragging) {
+          angle += velocity;
+          velocity += (0.14 - velocity) * 0.04;
+        }
+        ring.style.transform = `rotateX(-6deg) rotateY(${angle}deg)`;
+        requestAnimationFrame(animateRing);
+      };
+      animateRing();
 
-    const startDrag = (x) => {
-      isDragging = true;
-      lastX = x;
-    };
-    const moveDrag = (x) => {
-      if (!isDragging) return;
-      const dx = x - lastX;
-      lastX = x;
-      angle += dx * 0.35;
-      velocity = dx * 0.12;
-    };
-    const endDrag = () => {
-      isDragging = false;
-    };
+      const startDrag = (x) => {
+        isDragging = true;
+        lastX = x;
+      };
+      const moveDrag = (x) => {
+        if (!isDragging) return;
+        const dx = x - lastX;
+        lastX = x;
+        angle += dx * 0.35;
+        velocity = dx * 0.12;
+      };
+      const endDrag = () => {
+        isDragging = false;
+      };
 
-    stage.addEventListener('mousedown', (e) => startDrag(e.clientX));
-    window.addEventListener('mousemove', (e) => moveDrag(e.clientX));
-    window.addEventListener('mouseup', endDrag);
+      stage.addEventListener('mousedown', (e) => startDrag(e.clientX));
+      window.addEventListener('mousemove', (e) => moveDrag(e.clientX));
+      window.addEventListener('mouseup', endDrag);
 
-    stage.addEventListener('touchstart', (e) => startDrag(e.touches[0].clientX), { passive: true });
-    window.addEventListener('touchmove', (e) => moveDrag(e.touches[0].clientX), { passive: true });
-    window.addEventListener('touchend', endDrag);
+      stage.addEventListener('touchstart', (e) => startDrag(e.touches[0].clientX), { passive: true });
+      window.addEventListener('touchmove', (e) => moveDrag(e.touches[0].clientX), { passive: true });
+      window.addEventListener('touchend', endDrag);
 
-    stage.addEventListener(
-      'wheel',
-      (e) => {
-        velocity += Math.sign(e.deltaY) * 0.35;
-        velocity = Math.max(-3.5, Math.min(3.5, velocity));
-      },
-      { passive: true }
-    );
+      stage.addEventListener(
+        'wheel',
+        (e) => {
+          velocity += Math.sign(e.deltaY) * 0.35;
+          velocity = Math.max(-3.5, Math.min(3.5, velocity));
+        },
+        { passive: true }
+      );
+    }
   }
 
   /* ---------------------------------------------------------
-     9. Auto-Sliding Image Carousels Inside Results Cards
-     --------------------------------------------------------- */
-  document.querySelectorAll('[data-slider]').forEach((slider, idx) => {
-    const imgs = Array.from(slider.querySelectorAll('img'));
-    const dots = Array.from(slider.querySelectorAll('.slider-dots button'));
-    let active = 0;
-
-    const showSlide = (i) => {
-      active = (i + imgs.length) % imgs.length;
-      imgs.forEach((img, j) => img.classList.toggle('active', j === active));
-      dots.forEach((dot, j) => dot.classList.toggle('active', j === active));
-    };
-
-    dots.forEach((dot, i) => {
-      dot.addEventListener('click', () => showSlide(i));
-    });
-
-    setInterval(() => showSlide(active + 1), 3800 + idx * 450);
-  });
-
-  /* ---------------------------------------------------------
-     10. Featured News Carousel
+     10. Customer Reviews Carousel
      --------------------------------------------------------- */
   const newsCards = Array.from(document.querySelectorAll('.news-card'));
   const newsDots = Array.from(document.querySelectorAll('#newsDots button'));
@@ -254,6 +486,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let newsIdx = 0;
 
   const showNews = (i) => {
+    if (!newsCards.length) return;
     newsIdx = (i + newsCards.length) % newsCards.length;
     newsCards.forEach((card, j) => card.classList.toggle('active', j === newsIdx));
     newsDots.forEach((dot, j) => dot.classList.toggle('active', j === newsIdx));
@@ -264,16 +497,30 @@ document.addEventListener('DOMContentLoaded', () => {
   newsDots.forEach((dot, i) => dot.addEventListener('click', () => showNews(i)));
 
   /* ---------------------------------------------------------
-     11. Free Trial / Join Modal
+     11. WhatsApp Enquiry Modal (Saves to Admin Enquiries!)
      --------------------------------------------------------- */
-  const modal = document.getElementById('trialModal');
+  const modal = document.getElementById('enquiryModal');
   const modalClose = document.getElementById('modalClose');
-  const trialForm = document.getElementById('trialForm');
+  const enquiryForm = document.getElementById('enquiryForm');
   const modalSuccess = document.getElementById('modalSuccess');
+  const modalWaFallback = document.getElementById('modalWaFallback');
+  const interestSelect = document.getElementById('enquiryInterest');
 
-  const openModal = () => {
+  openEnquiryModal = (presetInterest, presetMessage) => {
     if (!modal) return;
     toggleMobileNav(false);
+    if (enquiryForm) {
+      enquiryForm.hidden = false;
+      if (presetInterest && interestSelect) {
+        const match = Array.from(interestSelect.options).find(
+          (o) => o.value.toLowerCase() === presetInterest.toLowerCase()
+        );
+        if (match) interestSelect.value = match.value;
+      }
+      const msgField = enquiryForm.querySelector('textarea[name="message"]');
+      if (msgField && presetMessage) msgField.value = presetMessage;
+    }
+    if (modalSuccess) modalSuccess.hidden = true;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -286,8 +533,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
   };
 
-  document.querySelectorAll('[data-open-modal]').forEach((btn) => {
-    btn.addEventListener('click', openModal);
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-open-modal]')) {
+      e.preventDefault();
+      openEnquiryModal();
+    }
   });
 
   if (modalClose) modalClose.addEventListener('click', closeModal);
@@ -304,14 +554,186 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  if (trialForm) {
-    trialForm.addEventListener('submit', (e) => {
+  if (enquiryForm) {
+    enquiryForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      trialForm.hidden = true;
+      const fd = new FormData(enquiryForm);
+      const entry = {
+        name: String(fd.get('name') || '').trim(),
+        phone: String(fd.get('phone') || '').trim(),
+        vehicle: String(fd.get('vehicle') || '').trim(),
+        interest: String(fd.get('interest') || 'General Enquiry').trim(),
+        message: String(fd.get('message') || '').trim(),
+      };
+
+      if (window.SSCarStore) {
+        window.SSCarStore.addEnquiry(entry);
+      }
+
+      const waText = [
+        `Hello SS CAR DECOR!`,
+        `Name: ${entry.name}`,
+        `Phone: ${entry.phone}`,
+        `Vehicle: ${entry.vehicle}`,
+        `Interested in: ${entry.interest}`,
+        entry.message ? `Message: ${entry.message}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      const waUrl = window.SSCarStore
+        ? window.SSCarStore.buildWhatsAppUrl(waText)
+        : `https://wa.me/919843012345?text=${encodeURIComponent(waText)}`;
+
+      if (modalWaFallback) modalWaFallback.href = waUrl;
+      enquiryForm.hidden = true;
       if (modalSuccess) modalSuccess.hidden = false;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
   }
 });
+
+/* =========================================================
+   Scroll-Scrubbing Red Car Hero Video + Phase Choreography
+   ========================================================= */
+function initHeroScrollVideo() {
+  const section = document.querySelector('.hero-scroll-section');
+  const video = document.getElementById('heroScrollVideo');
+  const progressBar = document.getElementById('heroScrollProgress');
+  const scrollCue = document.getElementById('heroScrollCue');
+  const phase1 = document.querySelector('.hero-phase-1');
+  const phase2 = document.querySelector('.hero-phase-2');
+  const phase3 = document.querySelector('.hero-phase-3');
+
+  if (!section || !video) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let duration = 0;
+  let targetProgress = 0;
+  let currentProgress = 0;
+  let isSeeking = false;
+  let pendingTime = null;
+
+  const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+  const fadeWindow = (p, inStart, inEnd, outStart, outEnd) => {
+    if (p <= inStart || p >= outEnd) return 0;
+    if (p < inEnd) return (p - inStart) / Math.max(inEnd - inStart, 0.0001);
+    if (p > outStart) return 1 - (p - outStart) / Math.max(outEnd - outStart, 0.0001);
+    return 1;
+  };
+
+  const computeProgress = () => {
+    const rect = section.getBoundingClientRect();
+    const navH = navbar ? navbar.offsetHeight || 60 : 60;
+    const viewportH = window.innerHeight - navH;
+    const scrollable = Math.max(section.offsetHeight - viewportH, 1);
+    targetProgress = clamp((navH - rect.top) / scrollable, 0, 1);
+  };
+
+  const applySeek = (time) => {
+    if (!duration || !Number.isFinite(time)) return;
+    if (isSeeking) {
+      pendingTime = time;
+      return;
+    }
+    if (Math.abs(video.currentTime - time) < 0.025) return;
+    isSeeking = true;
+    try {
+      video.currentTime = time;
+    } catch {
+      isSeeking = false;
+    }
+  };
+
+  video.addEventListener('seeked', () => {
+    isSeeking = false;
+    if (pendingTime !== null) {
+      const next = pendingTime;
+      pendingTime = null;
+      applySeek(next);
+    }
+  });
+
+  const onReady = () => {
+    duration = video.duration || 0;
+    // Prime first frame on mobile/Safari
+    video.pause();
+    computeProgress();
+    currentProgress = targetProgress;
+    if (duration > 0) applySeek(currentProgress * duration);
+  };
+
+  if (video.readyState >= 1) {
+    onReady();
+  } else {
+    video.addEventListener('loadedmetadata', onReady, { once: true });
+  }
+
+  // Unlock video decoding on first touch for iOS Safari
+  const unlockVideo = () => {
+    const playAttempt = video.play();
+    if (playAttempt && typeof playAttempt.then === 'function') {
+      playAttempt
+        .then(() => {
+          video.pause();
+          if (duration > 0) applySeek(currentProgress * duration);
+        })
+        .catch(() => { });
+    }
+  };
+  window.addEventListener('touchstart', unlockVideo, { once: true, passive: true });
+  window.addEventListener('scroll', computeProgress, { passive: true });
+  window.addEventListener('resize', computeProgress, { passive: true });
+
+  const renderPhase = (el, opacity, interactive) => {
+    if (!el) return;
+    el.style.opacity = opacity.toFixed(3);
+    el.style.transform = `translate3d(0, ${((1 - opacity) * 26).toFixed(1)}px, 0)`;
+    el.style.pointerEvents = interactive && opacity > 0.35 ? 'auto' : 'none';
+    el.setAttribute('aria-hidden', opacity > 0.15 ? 'false' : 'true');
+  };
+
+  const loop = () => {
+    if (!prefersReduced) {
+      currentProgress += (targetProgress - currentProgress) * 0.1;
+    } else {
+      currentProgress = targetProgress;
+    }
+
+    if (duration > 0 && !prefersReduced) {
+      const maxTime = Math.max(duration - 0.05, 0);
+      applySeek(currentProgress * maxTime);
+    }
+
+    if (progressBar) {
+      progressBar.style.width = `${(currentProgress * 100).toFixed(2)}%`;
+    }
+
+    if (scrollCue) {
+      scrollCue.style.opacity = currentProgress < 0.06 ? '1' : '0';
+    }
+
+    // Subtle zoom feel across scrub
+    if (!prefersReduced) {
+      const scale = 1.0 + currentProgress * 0.06;
+      video.style.transform = `scale(${scale.toFixed(4)})`;
+    }
+
+    // Phase choreography
+    const p1 = currentProgress <= 0.18 ? 1 : fadeWindow(currentProgress, -0.1, 0, 0.18, 0.34);
+    const p2 = fadeWindow(currentProgress, 0.36, 0.44, 0.6, 0.68);
+    const p3 = currentProgress >= 0.9 ? 1 : fadeWindow(currentProgress, 0.7, 0.78, 1.05, 1.15);
+
+    renderPhase(phase1, p1, true);
+    renderPhase(phase2, p2, false);
+    renderPhase(phase3, p3, true);
+
+    requestAnimationFrame(loop);
+  };
+
+  computeProgress();
+  loop();
+}
 
 /* =========================================================
    Three.js Dual-Layer 3D Red Glass Starburst Renderer
@@ -331,7 +753,6 @@ function initHeroStarbursts() {
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     camera.position.z = 7.5;
 
-    // Dramatic red studio lighting
     const ambient = new THREE.AmbientLight(0xffffff, 0.45);
     scene.add(ambient);
 
@@ -347,7 +768,6 @@ function initHeroStarbursts() {
     whiteRim.position.set(4, 2, -2);
     scene.add(whiteRim);
 
-    // Glossy 3D red asterisk / starburst group
     const group = new THREE.Group();
     const mat = new THREE.MeshPhysicalMaterial({
       color: 0xeb2027,
@@ -395,32 +815,29 @@ function initHeroStarbursts() {
       const visibleHalfW = visibleHalfH * aspect;
 
       if (w <= 640 || aspect < 0.85) {
-        // Portrait phone: frame title cleanly above (back) and below (front), fully inside viewport
-        const mobileScale = Math.max(0.5, Math.min(0.76, visibleHalfW * 0.36));
+        const mobileScale = Math.max(0.45, Math.min(0.68, visibleHalfW * 0.34));
         if (role === 'back') {
-          basePos = { x: -visibleHalfW * 0.24, y: visibleHalfH * 0.28, z: -0.4 };
-          group.scale.setScalar(mobileScale * 1.02);
+          basePos = { x: -visibleHalfW * 0.28, y: visibleHalfH * 0.34, z: -0.4 };
+          group.scale.setScalar(mobileScale * 0.96);
         } else {
-          basePos = { x: visibleHalfW * 0.26, y: -visibleHalfH * 0.32, z: 0.6 };
-          group.scale.setScalar(mobileScale * 0.82);
+          basePos = { x: visibleHalfW * 0.3, y: -visibleHalfH * 0.38, z: 0.6 };
+          group.scale.setScalar(mobileScale * 0.72);
         }
       } else if (w <= 1024 || aspect < 1.2) {
-        // Tablet: tighter diagonal framing
         if (role === 'back') {
-          basePos = { x: -visibleHalfW * 0.48, y: 0.8, z: -0.4 };
-          group.scale.setScalar(1.05);
+          basePos = { x: -visibleHalfW * 0.54, y: 0.95, z: -0.4 };
+          group.scale.setScalar(0.95);
         } else {
-          basePos = { x: visibleHalfW * 0.48, y: -0.7, z: 0.6 };
-          group.scale.setScalar(0.82);
+          basePos = { x: visibleHalfW * 0.54, y: -0.85, z: 0.6 };
+          group.scale.setScalar(0.75);
         }
       } else {
-        // Desktop: signature wide editorial spread
         if (role === 'back') {
-          basePos = { x: -2.6, y: 0.65, z: -0.4 };
-          group.scale.setScalar(1.25);
+          basePos = { x: -3.2, y: 0.9, z: -0.4 };
+          group.scale.setScalar(1.12);
         } else {
-          basePos = { x: 2.55, y: -0.55, z: 0.6 };
-          group.scale.setScalar(0.92);
+          basePos = { x: 3.15, y: -0.7, z: 0.6 };
+          group.scale.setScalar(0.84);
         }
       }
 
@@ -464,125 +881,95 @@ function initHeroStarbursts() {
     canvas.classList.add('ready');
   };
 
-  // Back starburst (behind giant AROKIYA text)
   createScene(backCanvas, 'back', { x: 0.18, y: 0.28 });
-  // Front starburst (in front of giant AROKIYA text)
   createScene(frontCanvas, 'front', { x: -0.22, y: 0.36 });
 }
 
 /* =========================================================
-   Instagram Reels Showcase (@arokiyaabdul) with GSAP Scroll
+   Build Gallery Showcase Marquee + Lightbox Modal
    ========================================================= */
-function extractInstagramReelEmbedUrl(url) {
-  if (!url) return null;
-  const match = url.match(/instagram\.com\/(?:reel|p)\/([A-Za-z0-9_-]+)/);
-  if (!match) return null;
-  return `https://www.instagram.com/reel/${match[1]}/embed/`;
-}
-
-function initInstagramReels() {
+function initGalleryShowcase(storeGallery, onEnquire) {
   const track = document.getElementById('reelsTrack');
   const viewport = document.getElementById('reelsViewport');
   const prevBtn = document.getElementById('reelsPrev');
   const nextBtn = document.getElementById('reelsNext');
-  const modal = document.getElementById('reelModal');
-  const modalClose = document.getElementById('reelModalClose');
-  const embedWrap = document.getElementById('reelEmbedWrap');
-  const modalExternal = document.getElementById('reelModalExternal');
+  const modal = document.getElementById('galleryModal');
+  const modalClose = document.getElementById('galleryModalClose');
+  const modalImg = document.getElementById('galleryModalImg');
+  const modalCat = document.getElementById('galleryModalCat');
+  const modalCaption = document.getElementById('galleryModalCaption');
+  const enquireBtn = document.getElementById('galleryEnquireBtn');
 
-  const config = window.AROKIYA_REELS_CONFIG;
-  if (!track || !viewport || !config || !Array.isArray(config.items)) return;
+  const items =
+    Array.isArray(storeGallery) && storeGallery.length
+      ? storeGallery.map((g) => ({ thumbnail: g.image, label: g.caption, category: g.category || 'Custom Build' }))
+      : window.SS_GALLERY_CONFIG && Array.isArray(window.SS_GALLERY_CONFIG.items)
+        ? window.SS_GALLERY_CONFIG.items
+        : [];
 
-  const username = config.username || 'arokiyaabdul';
-  const fallbackUrl = config.reelsTabUrl || 'https://www.instagram.com/arokiyaabdul/reels/';
+  if (!track || !viewport || !items.length) return;
 
-  const igIconSvg =
-    '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
-    '<rect x="3" y="3" width="18" height="18" rx="5"></rect>' +
-    '<circle cx="12" cy="12" r="4"></circle>' +
-    '<circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>' +
-    '</svg>';
+  let activeItem = null;
 
-  const reelIconSvg =
-    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
-    '<rect x="3" y="3" width="18" height="18" rx="5"></rect>' +
-    '<path d="M3 8.5h18M8.5 3l2 5.5M14.5 3l2 5.5"></path>' +
-    '<polygon points="10,11.5 15.5,14.5 10,17.5" fill="currentColor" stroke="none"></polygon>' +
-    '</svg>';
-
-  const closeReelModal = () => {
-    if (!modal || !embedWrap) return;
+  const closeLightbox = () => {
+    if (!modal) return;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
-    embedWrap.innerHTML = '';
     document.body.style.overflow = '';
   };
 
-  const openReelEmbed = (reelUrl) => {
-    const embedUrl = extractInstagramReelEmbedUrl(reelUrl);
-    if (!embedUrl || !modal || !embedWrap) {
-      window.open(reelUrl || fallbackUrl, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    embedWrap.innerHTML = `<iframe src="${embedUrl}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" title="Instagram Reel"></iframe>`;
-    if (modalExternal) modalExternal.href = reelUrl;
+  const openLightbox = (item) => {
+    if (!modal || !modalImg) return;
+    activeItem = item;
+    modalImg.src = item.thumbnail;
+    modalImg.alt = item.label || 'SS CAR DECOR Build';
+    if (modalCat) modalCat.textContent = (item.category || 'CUSTOM BUILD').toUpperCase();
+    if (modalCaption) modalCaption.textContent = item.label || 'SS CAR DECOR';
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   };
 
-  if (modalClose) modalClose.addEventListener('click', closeReelModal);
+  if (modalClose) modalClose.addEventListener('click', closeLightbox);
   if (modal) {
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeReelModal();
+      if (e.target === modal) closeLightbox();
+    });
+  }
+  if (enquireBtn) {
+    enquireBtn.addEventListener('click', () => {
+      closeLightbox();
+      if (onEnquire && activeItem) {
+        onEnquire(activeItem.category, `Hi SS CAR DECOR, I loved the "${activeItem.label}" look in your gallery. Can you share pricing?`);
+      }
     });
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeReelModal();
+    if (e.key === 'Escape') closeLightbox();
   });
 
-  const igLargeSvg =
-    '<svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">' +
-    '<rect x="3" y="3" width="18" height="18" rx="5"></rect>' +
-    '<circle cx="12" cy="12" r="4"></circle>' +
-    '<circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle>' +
-    '</svg>';
-
   const renderCardSet = () => {
-    config.items.forEach((item) => {
-      const hasRealReel = Boolean(item.reelUrl && extractInstagramReelEmbedUrl(item.reelUrl));
-      const el = document.createElement('a');
+    items.forEach((item) => {
+      const el = document.createElement('button');
+      el.type = 'button';
       el.className = 'reel-card';
-      el.href = item.reelUrl || fallbackUrl;
-      el.target = '_blank';
-      el.rel = 'noopener noreferrer';
-      el.setAttribute('aria-label', `${item.label || 'Arokiya Gym Reel'} on Instagram @${username}`);
+      el.setAttribute('aria-label', `View ${item.label || 'car build'}`);
+      el.addEventListener('click', () => openLightbox(item));
 
-      if (hasRealReel) {
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          openReelEmbed(item.reelUrl);
-        });
-      }
-
-      const labelText = item.label || 'Arokiya Gym';
       el.innerHTML = `
-        <img src="${item.thumbnail}" alt="${labelText}" loading="lazy" />
+        <img src="${item.thumbnail}" alt="${item.label || 'SS CAR DECOR Build'}" loading="lazy" />
         <div class="reel-overlay">
-          <span class="reel-hover-ig" aria-hidden="true">${igLargeSvg}</span>
-          <span class="reel-ig-watermark">${igIconSvg}<span>@${username.toUpperCase()}</span></span>
+          <span class="reel-ig-watermark"><span>${(item.label || 'BUILD').toUpperCase()}</span></span>
         </div>
       `;
       track.appendChild(el);
     });
   };
 
-  // Render twice for seamless infinite marquee matching reference site
   track.innerHTML = '';
   renderCardSet();
   renderCardSet();
 
-  // Drag-to-scroll horizontally
   let isDown = false;
   let startX = 0;
   let scrollStart = 0;
@@ -602,7 +989,6 @@ function initInstagramReels() {
     viewport.scrollLeft = scrollStart - (x - startX) * 1.25;
   });
 
-  // Smooth GSAP arrow scrolling & scroll-triggered entrance
   const scrollByAmount = (delta) => {
     if (typeof gsap !== 'undefined') {
       gsap.to(viewport, {
@@ -619,21 +1005,19 @@ function initInstagramReels() {
   if (prevBtn) prevBtn.addEventListener('click', () => scrollByAmount(-340));
   if (nextBtn) nextBtn.addEventListener('click', () => scrollByAmount(340));
 
-  if (typeof gsap !== 'undefined') {
-    if (typeof ScrollTrigger !== 'undefined') {
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.from('#reelsTrack .reel-card', {
-        y: 44,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '#reels',
-          start: 'top 78%',
-          once: true,
-        },
-      });
-    }
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('#reelsTrack .reel-card', {
+      y: 44,
+      opacity: 0,
+      duration: 0.85,
+      stagger: 0.08,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#gallery',
+        start: 'top 78%',
+        once: true,
+      },
+    });
   }
 }

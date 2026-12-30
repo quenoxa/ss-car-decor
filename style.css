@@ -1,6 +1,6 @@
 /* =========================================================
-   AROKIYA GYM — Design System & Editorial Styles
-   Cloned faithfully from Desgro Media design language
+   SS CAR DECOR — Design System & Editorial Styles
+   Coimbatore, Tamil Nadu — Automotive Accessories & Styling
    ========================================================= */
 
 :root {
@@ -31,14 +31,14 @@ html {
   scroll-behavior: smooth;
   background: var(--black);
   color: var(--white);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-body);
   background: var(--black);
   color: var(--white);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
 }
@@ -115,21 +115,26 @@ button {
 .loader-front {
   transform: translateZ(39px);
 }
+
 .loader-back {
   transform: rotateY(180deg) translateZ(39px);
 }
+
 .loader-left {
   transform: rotateY(-90deg) translateZ(39px);
   background: #070707;
 }
+
 .loader-right {
   transform: rotateY(90deg) translateZ(39px);
   background: #070707;
 }
+
 .loader-top {
   transform: rotateX(90deg) translateZ(39px);
   background: var(--red);
 }
+
 .loader-bottom {
   transform: rotateX(-90deg) translateZ(39px);
   background: #050505;
@@ -167,9 +172,17 @@ button {
 }
 
 @keyframes loaderSpin {
-  0% { transform: rotateX(-16deg) rotateY(0deg); }
-  50% { transform: rotateX(-16deg) rotateY(180deg); }
-  100% { transform: rotateX(-16deg) rotateY(360deg); }
+  0% {
+    transform: rotateX(-16deg) rotateY(0deg);
+  }
+
+  50% {
+    transform: rotateX(-16deg) rotateY(180deg);
+  }
+
+  100% {
+    transform: rotateX(-16deg) rotateY(360deg);
+  }
 }
 
 /* =========================================================
@@ -329,9 +342,17 @@ button {
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-.hamburger span:nth-child(1) { width: 20px; }
-.hamburger span:nth-child(2) { width: 15px; }
-.hamburger span:nth-child(3) { width: 10px; }
+.hamburger span:nth-child(1) {
+  width: 20px;
+}
+
+.hamburger span:nth-child(2) {
+  width: 15px;
+}
+
+.hamburger span:nth-child(3) {
+  width: 10px;
+}
 
 /* Mobile Nav Overlay */
 .mobile-nav {
@@ -621,8 +642,13 @@ button {
 }
 
 @keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* =========================================================
@@ -1006,12 +1032,10 @@ button {
   flex-direction: column;
   justify-content: flex-end;
   padding: 18px;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.04) 0%,
-    rgba(0, 0, 0, 0.08) 65%,
-    rgba(0, 0, 0, 0.72) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.04) 0%,
+      rgba(0, 0, 0, 0.08) 65%,
+      rgba(0, 0, 0, 0.72) 100%);
   transition: background 0.35s ease;
 }
 
@@ -1117,9 +1141,11 @@ button {
     align-items: center;
     margin-bottom: 28px;
   }
+
   .reel-card {
     width: 230px;
   }
+
   .reels-nav-controls {
     display: none;
   }
@@ -1498,8 +1524,15 @@ button {
 }
 
 @keyframes fadeInSlide {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .news-collage {
@@ -2044,9 +2077,11 @@ a.contact-card:hover {
   .sd-cards {
     grid-template-columns: repeat(4, 1fr);
   }
+
   .sd-card {
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   }
+
   .works-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2056,14 +2091,17 @@ a.contact-card:hover {
   .navbar {
     padding: 0 20px;
   }
+
   .nav-links,
   .nav-badge-btn,
   .nav-actions .nav-cta {
     display: none;
   }
+
   .hamburger {
     display: flex;
   }
+
   .why-grid,
   .team-grid,
   .contact-grid,
@@ -2071,66 +2109,597 @@ a.contact-card:hover {
     grid-template-columns: 1fr;
     gap: 44px;
   }
+
   .news-collage {
     min-height: 280px;
   }
+
   .news-content {
     padding: 28px;
   }
+
   .team-left {
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
+
   .carousel-stage {
     height: 360px;
   }
 }
 
 @media (max-width: 640px) {
+
   .hero-section,
   .hero-intro-wrap {
     min-height: clamp(540px, 80dvh, 720px);
   }
+
   .hero-title-main {
     font-size: clamp(72px, 23vw, 118px);
     letter-spacing: -0.5px;
   }
+
   .hero-title-sub {
     font-size: clamp(38px, 12vw, 62px);
     letter-spacing: 5px;
   }
+
   .filmstrip-section {
     padding: 10px 0 48px;
   }
+
   .sd-cards {
     grid-template-columns: 1fr 1fr;
   }
+
   .sd-card {
     min-height: 150px;
   }
+
   .works-grid {
     grid-template-columns: 1fr;
   }
+
   .film-card {
     height: 220px;
   }
+
   .film-wide {
     width: 300px;
   }
+
   .film-tall {
     width: 185px;
   }
+
   .stat-row {
     grid-template-columns: 28px 1fr;
   }
+
   .stat-label {
     grid-column: 2;
     text-align: left;
   }
+
   .footer {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+/* =========================================================
+   SS CAR DECOR — Automotive Extensions (Design Preserved)
+   ========================================================= */
+
+/* Navbar Admin Link */
+.nav-admin-link {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 7px 12px;
+  border-radius: 999px;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.nav-admin-link:hover {
+  color: var(--white);
+  border-color: var(--red);
+  background: rgba(235, 32, 39, 0.14);
+}
+
+/* Hero Automotive Backdrop + Tagline & Dual CTAs */
+.hero-bg-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.24;
+  transform: scale(1.03);
+  filter: contrast(1.08) saturate(0.95);
+}
+
+.hero-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(235, 32, 39, 0.16) 0%, rgba(0, 0, 0, 0.72) 55%, #000 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.25) 45%, #000 100%);
+}
+
+.hero-eyebrow {
+  margin-bottom: 12px;
+  justify-content: center;
+}
+
+.hero-tagline {
+  margin-top: 16px;
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+.hero-desc {
+  margin-top: 10px;
+  max-width: 580px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.hero-actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  position: relative;
+  z-index: 20;
+}
+
+.hero-cta-primary {
+  text-decoration: none;
+}
+
+.outline-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.outline-wa-btn:hover {
+  border-color: var(--red);
+  background: rgba(235, 32, 39, 0.18);
+  transform: translateY(-2px);
+}
+
+/* 8-Column Product Categories White Strip */
+.sd-cards.sd-cards-8 {
+  grid-template-columns: repeat(8, 1fr);
+}
+
+@media (max-width: 1280px) {
+  .sd-cards.sd-cards-8 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .sd-cards.sd-cards-8 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Statement Banner Eyebrow */
+.statement-eyebrow {
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Products Section Header & Category Filter Pills */
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1360px;
+  margin: 0 auto 44px;
+}
+
+.section-header-row .section-header-left {
+  margin: 0;
+}
+
+.product-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+.filter-pill:hover {
+  border-color: rgba(235, 32, 39, 0.55);
+  color: var(--white);
+}
+
+.filter-pill.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+.product-price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 0.04em;
+}
+
+.product-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1 !important;
+  transition: transform 0.5s ease;
+}
+
+.work-card:hover .product-card-img {
+  transform: scale(1.05);
+}
+
+/* Review Author Tag */
+.review-author-line {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 16px;
+}
+
+/* Contact Google Map Placeholder */
+.map-embed-wrap {
+  margin-top: 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0d0d0d;
+  height: 220px;
+}
+
+.map-embed-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.85) invert(0.92) contrast(0.92);
+}
+
+/* Footer Admin Link */
+.footer-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.footer-admin-link {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  transition: color 0.25s ease;
+}
+
+.footer-admin-link:hover {
+  color: var(--red);
+}
+
+/* Enquiry Modal Textarea & WhatsApp Link */
+.modal-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0b0b;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.modal-form textarea:focus {
+  border-color: var(--red);
+}
+
+.modal-wa-link {
+  margin-top: 14px;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Gallery Lightbox Modal */
+.gallery-lightbox-dialog {
+  position: relative;
+  width: min(860px, 92vw);
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+}
+
+.gallery-lightbox-dialog img {
+  width: 100%;
+  max-height: 64vh;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-lightbox-meta {
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.gallery-lightbox-meta h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.03em;
+  flex: 1;
+}
+
+/* =========================================================
+   HERO SCROLL-SCRUBBING VIDEO STAGE
+   ========================================================= */
+.hero-section.hero-scroll-section {
+  display: block;
+  min-height: 0;
+  height: 360vh;
+  margin-top: var(--nav-h);
+  overflow: visible;
+  background: var(--black);
+}
+
+.hero-sticky {
+  position: sticky;
+  top: var(--nav-h);
+  width: 100%;
+  height: calc(100dvh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.hero-scroll-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 1;
+  filter: contrast(1.04) saturate(1.06);
+  will-change: transform;
+}
+
+.hero-scroll-section .hero-bg-vignette {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.04) 28%, rgba(0, 0, 0, 0.06) 62%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+/* Choreographed Scroll Phases */
+.hero-phase {
+  position: absolute;
+  z-index: 12;
+  transition: opacity 0.25s linear;
+  will-change: opacity, transform;
+}
+
+.hero-phase-1 {
+  left: clamp(24px, 6vw, 80px);
+  bottom: clamp(82px, 14vh, 120px);
+  max-width: 640px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-phase-1 .hero-eyebrow {
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+
+.hero-phase-1 .hero-title-main {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 7.2vw, 96px);
+  line-height: 0.94;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.78);
+}
+
+.hero-title-red {
+  color: var(--red);
+}
+
+.hero-phase-1 .hero-tagline {
+  margin-top: 10px;
+  font-size: clamp(15px, 1.6vw, 20px);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+}
+
+.hero-phase-1 .hero-actions {
+  margin-top: 20px;
+  justify-content: flex-start;
+}
+
+.hero-phase-side {
+  left: clamp(24px, 6vw, 80px);
+  bottom: clamp(82px, 14vh, 120px);
+  max-width: 540px;
+  text-align: left;
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  pointer-events: none;
+}
+
+.hero-phase-side .eyebrow {
+  margin-bottom: 10px;
+}
+
+.hero-phase-title {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5.8vw, 76px);
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  text-transform: uppercase;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.82);
+}
+
+.hero-phase-desc {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.92);
+}
+
+.hero-phase-actions {
+  justify-content: flex-start;
+  margin-top: 20px;
+}
+
+/* Bottom Scroll Cue */
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.78);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.hero-scroll-line {
+  width: 2px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-scroll-line span {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--red);
+  animation: heroScrollPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes heroScrollPulse {
+  0% {
+    top: -100%;
+  }
+
+  55% {
+    top: 100%;
+  }
+
+  100% {
+    top: 100%;
+  }
+}
+
+/* Scroll Progress Hairline */
+.hero-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.hero-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff4b52 0%, var(--red) 100%);
+  box-shadow: 0 0 12px rgba(235, 32, 39, 0.8);
+}
+
+@media (max-width: 768px) {
+  .hero-section.hero-scroll-section {
+    height: 290vh;
+  }
+
+  .hero-phase-side {
+    left: 20px;
+    right: 20px;
+    bottom: 58px;
+    max-width: none;
   }
 }

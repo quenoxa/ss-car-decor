@@ -1,50 +1,52 @@
 /* =========================================================
-   AROKIYA GYM — Official Instagram Reels Configuration
-   Official Profile: https://www.instagram.com/arokiyaabdul/
-
-   7 Authentic @arokiyaabdul Reels wired to the official
-   Instagram 9:16 embedded player.
+   SS CAR DECOR — Showcase Gallery Configuration
+   Coimbatore, Tamil Nadu, India
+   Synced automatically with store.js (Admin Panel updates).
    ========================================================= */
 
-window.AROKIYA_REELS_CONFIG = {
-  username: 'arokiyaabdul',
-  profileUrl: 'https://www.instagram.com/arokiyaabdul/',
-  reelsTabUrl: 'https://www.instagram.com/arokiyaabdul/reels/',
+window.SS_GALLERY_CONFIG = {
+  username: 'sscardecor_cbe',
+  profileUrl: 'https://www.instagram.com/',
   items: [
     {
-      reelUrl: 'https://www.instagram.com/reel/De641_4TzX-/',
-      thumbnail: 'assets/gallery-01.jpg',
-      label: 'Arokiya Reel 01',
+      thumbnail: 'assets/car-styling.jpg',
+      label: 'Stealth Widebody Build',
+      category: 'Exterior Styling',
     },
     {
-      reelUrl: 'https://www.instagram.com/reel/DhVLamUTOtT/',
-      thumbnail: 'assets/gallery-04.jpg',
-      label: 'Arokiya Reel 02',
+      thumbnail: 'assets/car-interior.jpg',
+      label: 'Red Ambient Cabin',
+      category: 'Interior Decoration',
     },
     {
-      reelUrl: 'https://www.instagram.com/reel/DhU873MTLeP/',
-      thumbnail: 'assets/gallery-07.jpg',
-      label: 'Arokiya Reel 03',
+      thumbnail: 'assets/car-lighting.jpg',
+      label: 'Bi-LED Matrix Retrofit',
+      category: 'LED Lighting',
     },
     {
-      reelUrl: 'https://www.instagram.com/reel/DhDoQBdzA0u/',
-      thumbnail: 'assets/gallery-08.jpg',
-      label: 'Arokiya Reel 04',
+      thumbnail: 'assets/car-seats.jpg',
+      label: 'Diamond Nappa Seats',
+      category: 'Seat Covers',
     },
     {
-      reelUrl: 'https://www.instagram.com/reel/DhA_VIWT7fl/',
-      thumbnail: 'assets/gallery-05.jpg',
-      label: 'Arokiya Reel 05',
+      thumbnail: 'assets/car-exterior.jpg',
+      label: 'Matte Black SUV Spec',
+      category: 'Exterior Accessories',
     },
     {
-      reelUrl: 'https://www.instagram.com/reel/DgxBpmeTSzs/',
-      thumbnail: 'assets/gallery-10.jpg',
-      label: 'Arokiya Reel 06',
+      thumbnail: 'assets/car-steering.jpg',
+      label: 'Carbon Sport Steering',
+      category: 'Steering Accessories',
     },
     {
-      reelUrl: 'https://www.instagram.com/reel/DgxZo3Yzcm5/',
-      thumbnail: 'assets/gallery-11.jpg',
-      label: 'Arokiya Reel 07',
+      thumbnail: 'assets/car-audio.jpg',
+      label: 'DSP Audio & Lighting',
+      category: 'Car Audio Systems',
+    },
+    {
+      thumbnail: 'assets/car-mats.jpg',
+      label: '7D Diamond Floor Mats',
+      category: 'Floor Mats',
     },
   ],
 };

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — SS CAR DECOR, Coimbatore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Client-Side PIN Login Gate -->
+  <div class="login-gate" id="loginGate">
+    <div class="login-card">
+      <div class="admin-brand">
+        <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+          <rect x="0" y="0" width="28" height="28" fill="#EB2027" />
+          <path d="M5 17.5l2.8-6.5h12.4l2.8 6.5V21h-2.4v-1.8H7.4V21H5v-3.5zm4.6-2a1.15 1.15 0 1 0 0-2.3 1.15 1.15 0 0 0 0 2.3zm8.8 0a1.15 1.15 0 1 0 0-2.3 1.15 1.15 0 0 0 0 2.3zM9.6 11l1.2-2.2h6.4L18.4 11H9.6z" fill="#FFFFFF" />
+        </svg>
+        <div>
+          <strong>SS CAR DECOR</strong>
+          <small>ADMIN CONSOLE</small>
+        </div>
+      </div>
+      <h1>STUDIO <span>LOGIN</span></h1>
+      <p class="login-sub">Manage products, categories, services, gallery photos, customer enquiries, and business contact details.</p>
+      <form class="login-form" id="loginForm">
+        <div class="field">
+          <label for="adminPin">ADMIN PASSCODE</label>
+          <input type="password" id="adminPin" placeholder="Enter passcode" autocomplete="current-password" required />
+        </div>
+        <p class="login-error" id="loginError"></p>
+        <button type="submit" class="btn-primary">UNLOCK DASHBOARD &rarr;</button>
+        <p class="login-hint">Default local demo passcode: <strong>ss2026</strong></p>
+        <a href="index.html" class="btn-outline" style="margin-top:4px;">&larr; BACK TO WEBSITE</a>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Shell -->
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a href="index.html" class="admin-brand">
+        <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true">
+          <rect x="0" y="0" width="28" height="28" fill="#EB2027" />
+          <path d="M5 17.5l2.8-6.5h12.4l2.8 6.5V21h-2.4v-1.8H7.4V21H5v-3.5zm4.6-2a1.15 1.15 0 1 0 0-2.3 1.15 1.15 0 0 0 0 2.3zm8.8 0a1.15 1.15 0 1 0 0-2.3 1.15 1.15 0 0 0 0 2.3zM9.6 11l1.2-2.2h6.4L18.4 11H9.6z" fill="#FFFFFF" />
+        </svg>
+        <div>
+          <strong>SS CAR DECOR</strong>
+          <small>ADMIN PANEL</small>
+        </div>
+      </a>
+
+      <nav class="admin-nav" aria-label="Admin sections">
+        <button type="button" class="admin-tab active" data-tab="products">Products <span class="badge-count" id="countProducts">0</span></button>
+        <button type="button" class="admin-tab" data-tab="categories">Categories <span class="badge-count" id="countCategories">0</span></button>
+        <button type="button" class="admin-tab" data-tab="services">Services <span class="badge-count" id="countServices">0</span></button>
+        <button type="button" class="admin-tab" data-tab="gallery">Gallery <span class="badge-count" id="countGallery">0</span></button>
+        <button type="button" class="admin-tab" data-tab="enquiries">Enquiries <span class="badge-count" id="countEnquiries">0</span></button>
+        <button type="button" class="admin-tab" data-tab="business">Business Info</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="btn-outline btn-sm">&larr; VIEW LIVE SITE</a>
+        <button type="button" class="btn-outline btn-sm" id="resetDataBtn">RESET DEMO DATA</button>
+        <button type="button" class="btn-danger btn-sm" id="logoutBtn">LOCK PANEL</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h2>SS CAR DECOR <span>CONTROL</span></h2>
+          <p>Changes save to browser storage and sync live with the main website.</p>
+        </div>
+        <a href="index.html#products" class="btn-primary">OPEN PRODUCTS PAGE &rarr;</a>
+      </header>
+
+      <section class="kpi-grid" aria-label="Dashboard summary">
+        <div class="kpi-card"><small>Products</small><strong id="kpiProducts">0</strong></div>
+        <div class="kpi-card"><small>Categories</small><strong id="kpiCategories">0</strong></div>
+        <div class="kpi-card"><small>Gallery Photos</small><strong id="kpiGallery">0</strong></div>
+        <div class="kpi-card"><small>New Enquiries</small><strong id="kpiEnquiries">0<span>!</span></strong></div>
+      </section>
+
+      <!-- PANEL 1: PRODUCTS -->
+      <section class="panel active" id="panel-products">
+        <div class="card-box">
+          <h3 id="productFormTitle">ADD NEW PRODUCT</h3>
+          <form id="productForm">
+            <input type="hidden" id="prodId" />
+            <div class="form-grid">
+              <div class="field">
+                <label for="prodName">Product Name</label>
+                <input type="text" id="prodName" placeholder="e.g. Ambient RGB Cabin Kit" required />
+              </div>
+              <div class="field">
+                <label for="prodCategory">Category</label>
+                <select id="prodCategory" required></select>
+              </div>
+              <div class="field">
+                <label for="prodPrice">Price / Range</label>
+                <input type="text" id="prodPrice" placeholder="e.g. ₹4,500 – ₹12,500" required />
+              </div>
+              <div class="field">
+                <label for="prodBadge">Badge</label>
+                <input type="text" id="prodBadge" placeholder="e.g. BESTSELLER" />
+              </div>
+              <div class="field">
+                <label for="prodTags">Tags (comma separated)</label>
+                <input type="text" id="prodTags" placeholder="e.g. App Controlled, Warranty" />
+              </div>
+              <div class="field">
+                <label for="prodImage">Image Path or URL</label>
+                <input type="text" id="prodImage" placeholder="assets/car-interior.jpg" />
+              </div>
+              <div class="field form-full">
+                <label for="prodImageFile">Or Upload Product Image</label>
+                <input type="file" id="prodImageFile" accept="image/*" />
+              </div>
+              <div class="field form-full">
+                <label for="prodDesc">Description</label>
+                <textarea id="prodDesc" rows="2" placeholder="Describe fitment, material, and features..." required></textarea>
+              </div>
+            </div>
+            <div class="field-actions">
+              <button type="submit" class="btn-primary" id="prodSubmitBtn">SAVE PRODUCT</button>
+              <button type="button" class="btn-outline" id="prodCancelBtn" hidden>CANCEL EDIT</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="item-grid" id="adminProductsList"></div>
+      </section>
+
+      <!-- PANEL 2: CATEGORIES -->
+      <section class="panel" id="panel-categories">
+        <div class="card-box">
+          <h3>ADD / EDIT CATEGORY</h3>
+          <form id="categoryForm">
+            <input type="hidden" id="catId" />
+            <div class="form-grid">
+              <div class="field">
+                <label for="catName">Category Name</label>
+                <input type="text" id="catName" placeholder="e.g. Dashcams &amp; Security" required />
+              </div>
+              <div class="field">
+                <label for="catNum">Index Number</label>
+                <input type="text" id="catNum" placeholder="09" />
+              </div>
+              <div class="field form-full">
+                <label for="catDesc">Short Description</label>
+                <textarea id="catDesc" rows="2" placeholder="Category highlight shown on the white strip..." required></textarea>
+              </div>
+            </div>
+            <div class="field-actions">
+              <button type="submit" class="btn-primary">SAVE CATEGORY</button>
+              <button type="button" class="btn-outline" id="catCancelBtn" hidden>CANCEL EDIT</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card-box">
+          <table class="list-table">
+            <thead>
+              <tr><th>#</th><th>Category</th><th>Description</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="adminCategoriesList"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL 3: SERVICES -->
+      <section class="panel" id="panel-services">
+        <div class="card-box">
+          <h3>EDIT SERVICE</h3>
+          <form id="serviceForm">
+            <input type="hidden" id="srvId" />
+            <div class="form-grid">
+              <div class="field">
+                <label for="srvTitle">Service Title</label>
+                <input type="text" id="srvTitle" required />
+              </div>
+              <div class="field">
+                <label for="srvRole">Subtitle / Label</label>
+                <input type="text" id="srvRole" required />
+              </div>
+              <div class="field">
+                <label for="srvImage">Image Path or URL</label>
+                <input type="text" id="srvImage" />
+              </div>
+              <div class="field">
+                <label for="srvImageFile">Or Upload Image</label>
+                <input type="file" id="srvImageFile" accept="image/*" />
+              </div>
+              <div class="field form-full">
+                <label for="srvDesc">Description</label>
+                <textarea id="srvDesc" rows="2" required></textarea>
+              </div>
+            </div>
+            <div class="field-actions">
+              <button type="submit" class="btn-primary">SAVE SERVICE</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="item-grid" id="adminServicesList"></div>
+      </section>
+
+      <!-- PANEL 4: GALLERY -->
+      <section class="panel" id="panel-gallery">
+        <div class="card-box">
+          <h3>UPLOAD GALLERY PHOTO</h3>
+          <form id="galleryForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="galCaption">Caption</label>
+                <input type="text" id="galCaption" placeholder="e.g. Creta Ambient Lighting Build" required />
+              </div>
+              <div class="field">
+                <label for="galCategory">Category</label>
+                <input type="text" id="galCategory" placeholder="e.g. Interior" required />
+              </div>
+              <div class="field">
+                <label for="galImage">Image Path or URL</label>
+                <input type="text" id="galImage" placeholder="assets/car-interior.jpg" />
+              </div>
+              <div class="field">
+                <label for="galImageFile">Or Upload Image File</label>
+                <input type="file" id="galImageFile" accept="image/*" />
+              </div>
+            </div>
+            <div class="field-actions">
+              <button type="submit" class="btn-primary">ADD TO GALLERY</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="item-grid" id="adminGalleryList"></div>
+      </section>
+
+      <!-- PANEL 5: ENQUIRIES -->
+      <section class="panel" id="panel-enquiries">
+        <div class="card-box">
+          <h3>CUSTOMER ENQUIRIES</h3>
+          <table class="list-table">
+            <thead>
+              <tr><th>Customer</th><th>Vehicle &amp; Interest</th><th>Message</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="adminEnquiriesList"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL 6: BUSINESS INFO -->
+      <section class="panel" id="panel-business">
+        <div class="card-box">
+          <h3>BUSINESS CONTACT &amp; HOURS</h3>
+          <form id="businessForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="bizName">Business Name</label>
+                <input type="text" id="bizName" required />
+              </div>
+              <div class="field">
+                <label for="bizCity">City / Region</label>
+                <input type="text" id="bizCity" required />
+              </div>
+              <div class="field">
+                <label for="bizPhone">Display Phone Number</label>
+                <input type="text" id="bizPhone" required />
+              </div>
+              <div class="field">
+                <label for="bizWhatsapp">WhatsApp Number (digits only, incl. 91)</label>
+                <input type="text" id="bizWhatsapp" placeholder="919843012345" required />
+              </div>
+              <div class="field">
+                <label for="bizEmail">Email</label>
+                <input type="email" id="bizEmail" required />
+              </div>
+              <div class="field">
+                <label for="bizInstagram">Instagram Handle</label>
+                <input type="text" id="bizInstagram" />
+              </div>
+              <div class="field form-full">
+                <label for="bizLocation">Full Address</label>
+                <input type="text" id="bizLocation" required />
+              </div>
+              <div class="field">
+                <label for="bizHours">Business Hours</label>
+                <input type="text" id="bizHours" required />
+              </div>
+              <div class="field">
+                <label for="bizMapsUrl">Google Maps Link</label>
+                <input type="url" id="bizMapsUrl" />
+              </div>
+            </div>
+            <div class="field-actions">
+              <button type="submit" class="btn-primary">SAVE BUSINESS INFO</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Saved!</div>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

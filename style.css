@@ -2693,13 +2693,110 @@ a.contact-card:hover {
 
 @media (max-width: 768px) {
   .hero-section.hero-scroll-section {
-    height: 290vh;
+    height: 235vh;
+  }
+
+  .hero-sticky {
+    height: calc(100svh - var(--nav-h));
+    background: radial-gradient(circle at 50% 42%, #1a0607 0%, #050505 62%, #000000 100%);
+  }
+
+  .hero-scroll-video {
+    object-fit: cover;
+    object-position: center 44%;
+    filter: none;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .hero-scroll-section .hero-bg-vignette {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.04) 24%, rgba(0, 0, 0, 0.14) 58%, rgba(0, 0, 0, 0.9) 100%);
+  }
+
+  .hero-phase-1 {
+    left: 18px;
+    right: 18px;
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+    text-align: left;
+  }
+
+  .hero-phase-1 .hero-title-main {
+    font-size: clamp(38px, 11vw, 56px);
+    line-height: 0.95;
+  }
+
+  .hero-phase-1 .hero-tagline {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .hero-phase-1 .hero-actions {
+    margin-top: 16px;
+    gap: 10px;
+  }
+
+  .hero-phase-1 .contact-pill-cta,
+  .hero-phase-1 .outline-wa-btn,
+  .hero-phase-side .contact-pill-cta,
+  .hero-phase-side .outline-wa-btn {
+    padding: 12px 18px;
+    font-size: 11px;
+    min-height: 44px;
   }
 
   .hero-phase-side {
-    left: 20px;
-    right: 20px;
-    bottom: 58px;
+    left: 18px;
+    right: 18px;
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px));
     max-width: none;
+  }
+
+  .hero-phase-title {
+    font-size: clamp(32px, 9.2vw, 48px);
+    line-height: 0.98;
+  }
+
+  .hero-phase-desc {
+    font-size: 13px;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  .hero-scroll-cue {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    gap: 6px;
+  }
+
+  .hero-scroll-line {
+    height: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-section.hero-scroll-section {
+    height: 220vh;
+  }
+
+  /* Keep full red car silhouette visible on tall portrait phones */
+  .hero-scroll-video {
+    object-fit: contain;
+    object-position: center 36%;
+  }
+
+  .hero-phase-1 .hero-actions,
+  .hero-phase-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-phase-1 .hero-actions > *,
+  .hero-phase-actions > * {
+    width: 100%;
+    justify-content: center;
   }
 }

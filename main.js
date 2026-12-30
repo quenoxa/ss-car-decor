@@ -607,12 +607,20 @@ function initHeroScrollVideo() {
 
   if (!section || !video) return;
 
+  const navEl = document.getElementById('navbar');
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+  const seekThreshold = isMobile ? 0.04 : 0.025;
+  const lerpFactor = isMobile ? 0.16 : 0.1;
+
   let duration = 0;
   let targetProgress = 0;
   let currentProgress = 0;
   let isSeeking = false;
   let pendingTime = null;
+  let heroVisible = true;
+  let lastOrientation = window.innerWidth > window.innerHeight ? 'land' : 'port';
+  let stableViewportH = window.innerHeight;
 
   const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
   const fadeWindow = (p, inStart, inEnd, outStart, outEnd) => {
@@ -624,10 +632,21 @@ function initHeroScrollVideo() {
 
   const computeProgress = () => {
     const rect = section.getBoundingClientRect();
-    const navH = navbar ? navbar.offsetHeight || 60 : 60;
-    const viewportH = window.innerHeight - navH;
+    const navH = navEl ? navEl.offsetHeight || 60 : 60;
+    const viewportH = Math.max(stableViewportH - navH, 1);
     const scrollable = Math.max(section.offsetHeight - viewportH, 1);
     targetProgress = clamp((navH - rect.top) / scrollable, 0, 1);
+    heroVisible = rect.bottom > -120 && rect.top < window.innerHeight + 120;
+  };
+
+  const handleResize = () => {
+    const orient = window.innerWidth > window.innerHeight ? 'land' : 'port';
+    // Ignore minor mobile URL-bar height shifts to prevent scroll jumps
+    if (!isMobile || orient !== lastOrientation || Math.abs(window.innerHeight - stableViewportH) > 120) {
+      stableViewportH = window.innerHeight;
+      lastOrientation = orient;
+    }
+    computeProgress();
   };
 
   const applySeek = (time) => {
@@ -636,7 +655,7 @@ function initHeroScrollVideo() {
       pendingTime = time;
       return;
     }
-    if (Math.abs(video.currentTime - time) < 0.025) return;
+    if (Math.abs(video.currentTime - time) < seekThreshold) return;
     isSeeking = true;
     try {
       video.currentTime = time;
@@ -656,7 +675,6 @@ function initHeroScrollVideo() {
 
   const onReady = () => {
     duration = video.duration || 0;
-    // Prime first frame on mobile/Safari
     video.pause();
     computeProgress();
     currentProgress = targetProgress;
@@ -669,7 +687,7 @@ function initHeroScrollVideo() {
     video.addEventListener('loadedmetadata', onReady, { once: true });
   }
 
-  // Unlock video decoding on first touch for iOS Safari
+  // Unlock video decoding on first touch for iOS Safari / Android Chrome
   const unlockVideo = () => {
     const playAttempt = video.play();
     if (playAttempt && typeof playAttempt.then === 'function') {
@@ -683,19 +701,24 @@ function initHeroScrollVideo() {
   };
   window.addEventListener('touchstart', unlockVideo, { once: true, passive: true });
   window.addEventListener('scroll', computeProgress, { passive: true });
-  window.addEventListener('resize', computeProgress, { passive: true });
+  window.addEventListener('resize', handleResize, { passive: true });
 
   const renderPhase = (el, opacity, interactive) => {
     if (!el) return;
     el.style.opacity = opacity.toFixed(3);
-    el.style.transform = `translate3d(0, ${((1 - opacity) * 26).toFixed(1)}px, 0)`;
+    el.style.transform = `translate3d(0, ${((1 - opacity) * (isMobile ? 16 : 26)).toFixed(1)}px, 0)`;
     el.style.pointerEvents = interactive && opacity > 0.35 ? 'auto' : 'none';
     el.setAttribute('aria-hidden', opacity > 0.15 ? 'false' : 'true');
   };
 
   const loop = () => {
+    if (!heroVisible && Math.abs(targetProgress - currentProgress) < 0.002) {
+      requestAnimationFrame(loop);
+      return;
+    }
+
     if (!prefersReduced) {
-      currentProgress += (targetProgress - currentProgress) * 0.1;
+      currentProgress += (targetProgress - currentProgress) * lerpFactor;
     } else {
       currentProgress = targetProgress;
     }
@@ -713,8 +736,8 @@ function initHeroScrollVideo() {
       scrollCue.style.opacity = currentProgress < 0.06 ? '1' : '0';
     }
 
-    // Subtle zoom feel across scrub
-    if (!prefersReduced) {
+    // Subtle zoom feel on desktop only (keeps mobile 60fps smooth)
+    if (!prefersReduced && !isMobile) {
       const scale = 1.0 + currentProgress * 0.06;
       video.style.transform = `scale(${scale.toFixed(4)})`;
     }

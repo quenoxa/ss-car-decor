@@ -12,45 +12,37 @@ document.addEventListener('DOMContentLoaded', () => {
   const loader = document.getElementById('pageLoader');
   const loaderFill = document.getElementById('loaderFill');
   const loaderAudio = document.getElementById('loaderAudio');
-  const tyreSoundBtn = document.getElementById('tyreSoundBtn');
   let progress = 0;
 
-  // Attempt to play tyre screech loading sound (respects browser autoplay policy)
-  const playLoaderAudio = () => {
-    if (!loaderAudio) return;
+  // Auto-play tyre screech loading sound immediately (no manual button)
+  let audioPlayed = false;
+  const tryPlayLoaderAudio = () => {
+    if (!loaderAudio || audioPlayed) return;
     loaderAudio.volume = 0.65;
+    loaderAudio.muted = false;
     loaderAudio.currentTime = 0;
     const p = loaderAudio.play();
     if (p && typeof p.then === 'function') {
       p.then(() => {
-        if (tyreSoundBtn) tyreSoundBtn.hidden = true;
-      }).catch(() => {
-        if (tyreSoundBtn && loader && !loader.classList.contains('loaded')) {
-          tyreSoundBtn.hidden = false;
-        }
-      });
+        audioPlayed = true;
+      }).catch(() => {});
     }
   };
 
   if (loaderAudio) {
-    playLoaderAudio();
-    if (tyreSoundBtn) {
-      tyreSoundBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        playLoaderAudio();
-      });
-    }
-    if (loader) {
-      loader.addEventListener(
-        'pointerdown',
+    tryPlayLoaderAudio();
+    window.addEventListener('load', tryPlayLoaderAudio, { once: true });
+    ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'].forEach((evt) => {
+      window.addEventListener(
+        evt,
         () => {
-          if (loaderAudio.paused && !loader.classList.contains('loaded')) {
-            playLoaderAudio();
+          if (!audioPlayed && loader && !loader.classList.contains('loaded')) {
+            tryPlayLoaderAudio();
           }
         },
-        { once: true }
+        { once: true, passive: true }
       );
-    }
+    });
   }
 
   const fadeOutLoaderAudio = () => {

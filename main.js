@@ -14,18 +14,18 @@ document.addEventListener('DOMContentLoaded', () => {
   let progress = 0;
 
   const progressTimer = setInterval(() => {
-    progress += Math.random() * 28 + 18;
+    progress += Math.random() * 14 + 10;
     if (progress >= 100) {
       progress = 100;
       clearInterval(progressTimer);
       if (loaderFill) loaderFill.style.width = '100%';
       setTimeout(() => {
         if (loader) loader.classList.add('loaded');
-      }, 220);
+      }, 360);
     } else if (loaderFill) {
       loaderFill.style.width = progress + '%';
     }
-  }, 110);
+  }, 160);
 
   /* ---------------------------------------------------------
      2. Populate Dynamic Content from Store (Admin Synced)

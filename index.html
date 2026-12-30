@@ -18,26 +18,89 @@
 </head>
 
 <body>
-  <!-- Preloader -->
-  <div class="page-loader" id="pageLoader" aria-hidden="true">
-    <div class="loader-stage">
-      <div class="loader-3d-box">
-        <div class="loader-face loader-front">
-          <span class="loader-topbar"></span>
-          <span class="loader-letter">SS</span>
+  <!-- Preloader: Rolling 3D Automotive Tyre -->
+  <div class="page-loader tyre-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Loading SS CAR DECOR">
+    <div class="tyre-road-stage" aria-hidden="true">
+      <div class="tyre-ambient-glow"></div>
+
+      <!-- Tyre Mover: travels horizontally from outside left to outside right -->
+      <div class="tyre-mover">
+        <div class="tyre-reflection"></div>
+        <div class="tyre-wheel-wrap">
+          <svg class="tyre-wheel-svg" viewBox="0 0 120 120" width="96" height="96" fill="none">
+            <defs>
+              <radialGradient id="rubberGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="62%" stop-color="#1a1a1d" />
+                <stop offset="78%" stop-color="#0e0e10" />
+                <stop offset="93%" stop-color="#1c1c20" />
+                <stop offset="100%" stop-color="#050506" />
+              </radialGradient>
+              <linearGradient id="rimSilver" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f2f3f5" />
+                <stop offset="45%" stop-color="#8d929a" />
+                <stop offset="100%" stop-color="#d8dbe0" />
+              </linearGradient>
+              <radialGradient id="discGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#3c4048" />
+                <stop offset="70%" stop-color="#22252b" />
+                <stop offset="100%" stop-color="#14161a" />
+              </radialGradient>
+            </defs>
+
+            <!-- Outer rubber tyre with tread notches -->
+            <circle cx="60" cy="60" r="56" fill="url(#rubberGrad)" stroke="#050506" stroke-width="2" />
+            <circle cx="60" cy="60" r="55" stroke="#2c2d33" stroke-width="3.2" stroke-dasharray="6 5" />
+            <circle cx="60" cy="60" r="49" stroke="#24252a" stroke-width="1.2" opacity="0.85" />
+            <circle cx="60" cy="60" r="43" fill="#0b0b0d" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+
+            <!-- Brake rotor disc & racing-red caliper -->
+            <circle cx="60" cy="60" r="30" fill="url(#discGrad)" />
+            <circle cx="60" cy="60" r="24" stroke="rgba(255,255,255,0.09)" stroke-width="1" stroke-dasharray="2 6" />
+            <path d="M80 42c6 6 9 14 7 23l-7-2c1-6-1-12-5-16l5-5z" fill="#EB2027" />
+
+            <!-- Alloy rim outer barrel & racing-red pinstripe -->
+            <circle cx="60" cy="60" r="39" stroke="url(#rimSilver)" stroke-width="3.5" />
+            <circle cx="60" cy="60" r="36.2" stroke="#EB2027" stroke-width="1.4" />
+
+            <!-- 5 Twin Y-Spokes (metallic silver) -->
+            <g stroke="url(#rimSilver)" stroke-width="4.2" stroke-linecap="round">
+              <line x1="60" y1="60" x2="54" y2="25" />
+              <line x1="60" y1="60" x2="66" y2="25" />
+              <line x1="60" y1="60" x2="91" y2="44" />
+              <line x1="60" y1="60" x2="94" y2="55" />
+              <line x1="60" y1="60" x2="82" y2="87" />
+              <line x1="60" y1="60" x2="73" y2="93" />
+              <line x1="60" y1="60" x2="47" y2="93" />
+              <line x1="60" y1="60" x2="38" y2="87" />
+              <line x1="60" y1="60" x2="26" y2="55" />
+              <line x1="60" y1="60" x2="29" y2="44" />
+            </g>
+
+            <!-- Center cap with racing-red ring & lug nuts -->
+            <circle cx="60" cy="60" r="12" fill="#111114" stroke="#d1d5db" stroke-width="2" />
+            <circle cx="60" cy="60" r="7.5" fill="#EB2027" />
+            <circle cx="60" cy="60" r="3.2" fill="#0d0d10" />
+            <g fill="#f3f4f6">
+              <circle cx="60" cy="49.5" r="1.4" />
+              <circle cx="70" cy="56.8" r="1.4" />
+              <circle cx="66.2" cy="68.5" r="1.4" />
+              <circle cx="53.8" cy="68.5" r="1.4" />
+              <circle cx="50" cy="56.8" r="1.4" />
+            </g>
+          </svg>
         </div>
-        <div class="loader-face loader-back">
-          <span class="loader-topbar"></span>
-          <span class="loader-letter">SS</span>
-        </div>
-        <div class="loader-face loader-left"></div>
-        <div class="loader-face loader-right"></div>
-        <div class="loader-face loader-top"></div>
-        <div class="loader-face loader-bottom"></div>
       </div>
+
+      <!-- Glossy neon road line -->
+      <div class="tyre-road-line"></div>
     </div>
-    <div class="loader-track">
-      <div class="loader-fill" id="loaderFill"></div>
+
+    <div class="tyre-brand-ui">
+      <div class="tyre-brand-name">SS CAR <span>DECOR</span></div>
+      <p class="tyre-brand-sub">PREPARING YOUR EXPERIENCE&hellip;</p>
+      <div class="loader-track tyre-progress-track">
+        <div class="loader-fill" id="loaderFill"></div>
+      </div>
     </div>
   </div>
 

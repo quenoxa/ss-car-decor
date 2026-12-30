@@ -2528,6 +2528,14 @@ a.contact-card:hover {
   will-change: transform;
 }
 
+.hero-mobile-static-img {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 .hero-scroll-section .hero-bg-vignette {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.04) 28%, rgba(0, 0, 0, 0.06) 62%, rgba(0, 0, 0, 0.8) 100%);
@@ -2693,109 +2701,76 @@ a.contact-card:hover {
 
 @media (max-width: 768px) {
   .hero-section.hero-scroll-section {
-    height: 235vh;
+    height: auto;
+    min-height: calc(100svh - var(--nav-h));
   }
 
   .hero-sticky {
+    position: relative;
+    top: 0;
     height: calc(100svh - var(--nav-h));
-    background: radial-gradient(circle at 50% 42%, #1a0607 0%, #050505 62%, #000000 100%);
+    background: #000000;
   }
 
-  .hero-scroll-video {
-    object-fit: cover;
-    object-position: center 44%;
-    filter: none;
-    transform: translateZ(0);
-    -webkit-transform: translateZ(0);
-    backface-visibility: hidden;
+  .hero-scroll-video,
+  .hero-phase-2,
+  .hero-phase-3,
+  .hero-scroll-cue,
+  .hero-progress-track {
+    display: none !important;
+  }
+
+  .hero-mobile-static-img {
+    display: block;
+    opacity: 0.72;
   }
 
   .hero-scroll-section .hero-bg-vignette {
     background:
-      linear-gradient(180deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.04) 24%, rgba(0, 0, 0, 0.14) 58%, rgba(0, 0, 0, 0.9) 100%);
+      linear-gradient(180deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.14) 36%, rgba(0, 0, 0, 0.88) 100%);
   }
 
   .hero-phase-1 {
-    left: 18px;
-    right: 18px;
-    bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    left: 20px;
+    right: 20px;
+    bottom: calc(36px + env(safe-area-inset-bottom, 0px));
     max-width: none;
     text-align: left;
   }
 
   .hero-phase-1 .hero-title-main {
-    font-size: clamp(38px, 11vw, 56px);
+    font-size: clamp(42px, 12vw, 60px);
     line-height: 0.95;
   }
 
   .hero-phase-1 .hero-tagline {
-    font-size: 14px;
+    font-size: 15px;
     margin-top: 8px;
   }
 
   .hero-phase-1 .hero-actions {
-    margin-top: 16px;
+    margin-top: 18px;
     gap: 10px;
   }
 
   .hero-phase-1 .contact-pill-cta,
-  .hero-phase-1 .outline-wa-btn,
-  .hero-phase-side .contact-pill-cta,
-  .hero-phase-side .outline-wa-btn {
-    padding: 12px 18px;
+  .hero-phase-1 .outline-wa-btn {
+    padding: 13px 18px;
     font-size: 11px;
     min-height: 44px;
-  }
-
-  .hero-phase-side {
-    left: 18px;
-    right: 18px;
-    bottom: calc(66px + env(safe-area-inset-bottom, 0px));
-    max-width: none;
-  }
-
-  .hero-phase-title {
-    font-size: clamp(32px, 9.2vw, 48px);
-    line-height: 0.98;
-  }
-
-  .hero-phase-desc {
-    font-size: 13px;
-    margin-top: 8px;
-    line-height: 1.5;
-  }
-
-  .hero-scroll-cue {
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    gap: 6px;
-  }
-
-  .hero-scroll-line {
-    height: 22px;
   }
 }
 
 @media (max-width: 520px) {
-  .hero-section.hero-scroll-section {
-    height: 220vh;
-  }
-
-  /* Keep full red car silhouette visible on tall portrait phones */
-  .hero-scroll-video {
-    object-fit: contain;
-    object-position: center 36%;
-  }
-
-  .hero-phase-1 .hero-actions,
-  .hero-phase-actions {
+  .hero-phase-1 .hero-actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .hero-phase-1 .hero-actions > *,
-  .hero-phase-actions > * {
+  .hero-phase-1 .hero-actions > * {
     width: 100%;
     justify-content: center;
   }

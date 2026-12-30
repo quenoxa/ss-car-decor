@@ -607,6 +607,15 @@ function initHeroScrollVideo() {
 
   if (!section || !video) return;
 
+  const isPhone = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+  if (isPhone) {
+    // Disable scroll video completely on phones to save bandwidth & keep scrolling instant
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    return;
+  }
+
   const navEl = document.getElementById('navbar');
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;

@@ -404,7 +404,6 @@ document.addEventListener('DOMContentLoaded', () => {
      8. Dual-Layer Three.js Starbursts + Scroll Video Scrub
      --------------------------------------------------------- */
   initHeroStarbursts();
-  initMobileHeroStarbursts();
   initHeroScrollVideo();
 
   /* ---------------------------------------------------------

@@ -404,6 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
      8. Dual-Layer Three.js Starbursts + Scroll Video Scrub
      --------------------------------------------------------- */
   initHeroStarbursts();
+  initMobileHeroStarbursts();
   initHeroScrollVideo();
 
   /* ---------------------------------------------------------
@@ -765,6 +766,119 @@ function initHeroScrollVideo() {
 
   computeProgress();
   loop();
+}
+
+/* =========================================================
+   Mobile-Only Glossy 3D Red Starbursts (Desgro Editorial)
+   ========================================================= */
+function initMobileHeroStarbursts() {
+  if (typeof THREE === 'undefined') return;
+  if (!window.matchMedia || !window.matchMedia('(max-width: 768px)').matches) return;
+
+  const backCanvas = document.getElementById('hero-mobile-canvas-back');
+  const frontCanvas = document.getElementById('hero-mobile-canvas-front');
+  if (!backCanvas || !frontCanvas) return;
+
+  const createStar = (canvas, role, speed) => {
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.z = 7.2;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.3);
+    keyLight.position.set(4, 6, 7);
+    scene.add(keyLight);
+
+    const redRim = new THREE.PointLight(0xeb2027, 4.8, 18);
+    redRim.position.set(-4, -3, 4);
+    scene.add(redRim);
+
+    const whiteRim = new THREE.PointLight(0xffb5b8, 2.0, 16);
+    whiteRim.position.set(4, 2, -2);
+    scene.add(whiteRim);
+
+    const group = new THREE.Group();
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: 0xeb2027,
+      emissive: 0x520407,
+      emissiveIntensity: 0.48,
+      metalness: 0.16,
+      roughness: 0.1,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      reflectivity: 0.98,
+    });
+
+    // Chunky, rounded glossy red starburst petals matching reference
+    const armGeo = new THREE.CylinderGeometry(0.24, 0.24, 2.65, 24);
+    const capGeo = new THREE.SphereGeometry(0.24, 20, 20);
+
+    const addArm = (rx, ry, rz) => {
+      const arm = new THREE.Group();
+      const cyl = new THREE.Mesh(armGeo, mat);
+      const top = new THREE.Mesh(capGeo, mat);
+      const bot = new THREE.Mesh(capGeo, mat);
+      top.position.y = 1.325;
+      bot.position.y = -1.325;
+      arm.add(cyl, top, bot);
+      arm.rotation.set(rx, ry, rz);
+      group.add(arm);
+    };
+
+    addArm(0, 0, 0);
+    addArm(0, 0, Math.PI / 3);
+    addArm(0, 0, -Math.PI / 3);
+    addArm(Math.PI / 2, 0, 0);
+
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 24), mat);
+    group.add(core);
+    scene.add(group);
+
+    let basePos = { x: 0, y: 0, z: 0 };
+
+    const resize = () => {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.max(rect.width, 1);
+      const h = Math.max(rect.height, 1);
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+
+      const fovRad = THREE.MathUtils.degToRad(camera.fov);
+      const halfH = Math.tan(fovRad / 2) * camera.position.z;
+      const halfW = halfH * camera.aspect;
+
+      // Match reference: one peeking from left-middle edge, one from bottom-right edge
+      if (role === 'back') {
+        basePos = { x: -halfW * 0.96, y: halfH * 0.12, z: -0.2 };
+        group.scale.setScalar(1.08);
+      } else {
+        basePos = { x: halfW * 1.02, y: -halfH * 0.52, z: 0.4 };
+        group.scale.setScalar(1.14);
+      }
+      group.position.set(basePos.x, basePos.y, basePos.z);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const clock = new THREE.Clock();
+    const tick = () => {
+      const t = clock.getElapsedTime();
+      group.rotation.y = t * speed.y;
+      group.rotation.x = 0.25 + Math.sin(t * 0.55) * 0.18;
+      group.rotation.z = t * speed.z;
+      group.position.y = basePos.y + Math.sin(t * 0.9) * 0.12;
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    };
+    tick();
+  };
+
+  createStar(backCanvas, 'back', { y: 0.22, z: 0.08 });
+  createStar(frontCanvas, 'front', { y: -0.2, z: -0.07 });
 }
 
 /* =========================================================

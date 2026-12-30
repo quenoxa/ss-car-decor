@@ -105,19 +105,18 @@
     <section class="hero-section hero-scroll-section" id="home" aria-label="SS CAR DECOR Hero Scroll Showcase">
       <div class="hero-sticky">
         <div class="hero-bg-media" aria-hidden="true">
-          <video
-            id="heroScrollVideo"
-            class="hero-scroll-video"
-            src="assets/hero-scroll.mp4#t=0.001"
-            preload="auto"
-            muted
-            playsinline
-            webkit-playsinline
-            disableRemotePlayback
-          ></video>
-          <img src="assets/car-styling.jpg" alt="" class="hero-mobile-static-img" />
+          <video id="heroScrollVideo" class="hero-scroll-video" src="assets/hero-scroll.mp4#t=0.001" preload="auto"
+            muted playsinline webkit-playsinline disableRemotePlayback></video>
           <div class="hero-bg-vignette"></div>
         </div>
+
+        <!-- Mobile-Only Glossy 3D Red Starbursts (Desgro-style Editorial Hero) -->
+        <canvas id="hero-mobile-canvas-back" class="hero-mobile-canvas hero-mobile-canvas-back" aria-hidden="true"></canvas>
+        <div class="hero-mobile-stack" aria-label="SS CAR DECOR">
+          <h1 class="hero-mobile-title-main">SS CAR</h1>
+          <span class="hero-mobile-title-sub">DECOR</span>
+        </div>
+        <canvas id="hero-mobile-canvas-front" class="hero-mobile-canvas hero-mobile-canvas-front" aria-hidden="true"></canvas>
 
         <!-- Phase 1 (0% - 32%): Brand Intro -->
         <div class="hero-title-stack hero-phase hero-phase-1" data-phase="1">

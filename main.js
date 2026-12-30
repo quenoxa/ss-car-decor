@@ -7,15 +7,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const store = window.SSCarStore ? window.SSCarStore.load() : null;
 
   /* ---------------------------------------------------------
-     1. Page Loader (3D Cube + Progress Bar)
+     1. Rolling Tyre Loader + Auto-Play Racing Sound
      --------------------------------------------------------- */
   const loader = document.getElementById('pageLoader');
   const loaderFill = document.getElementById('loaderFill');
   const loaderAudio = document.getElementById('loaderAudio');
   let progress = 0;
 
-  // Auto-play tyre screech loading sound immediately (no manual button)
+  // 1. CSS tyre animation starts immediately on page load.
+  // 2. Attempt racing sound autoplay immediately.
+  // 3. If blocked, keep animation running silently.
+  // 4. Enable & play racing sound automatically on first interaction.
   let audioPlayed = false;
+  const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'];
+
+  const removeUnlockListeners = () => {
+    unlockEvents.forEach((evt) => window.removeEventListener(evt, onFirstInteraction));
+  };
+
   const tryPlayLoaderAudio = () => {
     if (!loaderAudio || audioPlayed) return;
     loaderAudio.volume = 0.65;
@@ -25,23 +34,24 @@ document.addEventListener('DOMContentLoaded', () => {
     if (p && typeof p.then === 'function') {
       p.then(() => {
         audioPlayed = true;
-      }).catch(() => {});
+        removeUnlockListeners();
+      }).catch(() => {
+        // Autoplay blocked — keep rolling tyre animation running smoothly
+      });
     }
   };
+
+  function onFirstInteraction() {
+    if (!audioPlayed) {
+      tryPlayLoaderAudio();
+    }
+  }
 
   if (loaderAudio) {
     tryPlayLoaderAudio();
     window.addEventListener('load', tryPlayLoaderAudio, { once: true });
-    ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'].forEach((evt) => {
-      window.addEventListener(
-        evt,
-        () => {
-          if (!audioPlayed && loader && !loader.classList.contains('loaded')) {
-            tryPlayLoaderAudio();
-          }
-        },
-        { once: true, passive: true }
-      );
+    unlockEvents.forEach((evt) => {
+      window.addEventListener(evt, onFirstInteraction, { passive: true });
     });
   }
 

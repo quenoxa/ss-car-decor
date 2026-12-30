@@ -2194,6 +2194,21 @@ a.contact-card:hover {
    SS CAR DECOR — Automotive Extensions (Design Preserved)
    ========================================================= */
 
+/* Navbar Official Logo */
+.nav-logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.25));
+}
+
+@media (max-width: 768px) {
+  .nav-logo-img {
+    height: 32px;
+  }
+}
+
 /* Navbar Admin Link */
 .nav-admin-link {
   font-size: 11px;

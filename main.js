@@ -11,7 +11,60 @@ document.addEventListener('DOMContentLoaded', () => {
      --------------------------------------------------------- */
   const loader = document.getElementById('pageLoader');
   const loaderFill = document.getElementById('loaderFill');
+  const loaderAudio = document.getElementById('loaderAudio');
+  const tyreSoundBtn = document.getElementById('tyreSoundBtn');
   let progress = 0;
+
+  // Attempt to play tyre screech loading sound (respects browser autoplay policy)
+  const playLoaderAudio = () => {
+    if (!loaderAudio) return;
+    loaderAudio.volume = 0.65;
+    loaderAudio.currentTime = 0;
+    const p = loaderAudio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        if (tyreSoundBtn) tyreSoundBtn.hidden = true;
+      }).catch(() => {
+        if (tyreSoundBtn && loader && !loader.classList.contains('loaded')) {
+          tyreSoundBtn.hidden = false;
+        }
+      });
+    }
+  };
+
+  if (loaderAudio) {
+    playLoaderAudio();
+    if (tyreSoundBtn) {
+      tyreSoundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playLoaderAudio();
+      });
+    }
+    if (loader) {
+      loader.addEventListener(
+        'pointerdown',
+        () => {
+          if (loaderAudio.paused && !loader.classList.contains('loaded')) {
+            playLoaderAudio();
+          }
+        },
+        { once: true }
+      );
+    }
+  }
+
+  const fadeOutLoaderAudio = () => {
+    if (!loaderAudio || loaderAudio.paused) return;
+    const fade = setInterval(() => {
+      if (loaderAudio.volume > 0.08) {
+        loaderAudio.volume = Math.max(0, loaderAudio.volume - 0.08);
+      } else {
+        loaderAudio.pause();
+        loaderAudio.volume = 0.65;
+        clearInterval(fade);
+      }
+    }, 45);
+  };
 
   const progressTimer = setInterval(() => {
     progress += Math.random() * 14 + 10;
@@ -21,6 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (loaderFill) loaderFill.style.width = '100%';
       setTimeout(() => {
         if (loader) loader.classList.add('loaded');
+        fadeOutLoaderAudio();
       }, 360);
     } else if (loaderFill) {
       loaderFill.style.width = progress + '%';
